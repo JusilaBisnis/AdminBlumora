@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BLUMORA Bouquet — buket bunga segar, kering, dan artifisial untuk setiap momen spesial di Kota Metro dan Lampung." />
+  <meta name="theme-color" content="#5C2E3E" />
+  <title>BLUMORA Bouquet — Flowers for Every Moment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF6F0',
+            beige: '#F3ECE1',
+            rose: {
+              soft: '#F4DCE2',
+              primary: '#C28599',
+              dark: '#9E5C72',
+              deep: '#5C2E3E'
+            },
+            sage: {
+              light: '#EBF1EC',
+              primary: '#5E7A66'
+            },
+            gold: '#C8A26B'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #2E2427;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .glass-nav {
+      background: rgba(250, 246, 240, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(194, 133, 153, 0.2);
+    }
+    .card-hover {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 35px -12px rgba(92, 46, 62, 0.15);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Utility Banner -->
+  <div class="bg-rose-deep text-cream text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <p class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Pre-Order Bunga Segar, Kering & Artifisial • Area Kota Metro & Seluruh Lampung</span>
+      </p>
+      <div class="flex items-center gap-4">
+        <span class="text-rose-soft/90 hidden sm:inline">● Terhubung ke Sistem Pesanan</span>
+        <a href="admin.html" target="_blank" class="underline hover:text-gold transition font-semibold">Portal Admin ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div id="navLogo" class="transition-transform duration-300 group-hover:scale-105"></div>
+        <div>
+          <span class="font-editorial text-2xl font-bold tracking-wide text-rose-deep block leading-none">BLUMORA</span>
+          <span class="text-[11px] uppercase tracking-[0.22em] text-rose-dark font-semibold">Bouquet • Florist</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-700">
+        <a href="#katalog" class="hover:text-rose-dark transition">Katalog Buket</a>
+        <a href="#keunggulan" class="hover:text-rose-dark transition">Keunggulan</a>
+        <a href="#cara-pesan" class="hover:text-rose-dark transition">Cara Pemesanan</a>
+        <button onclick="openTrackModal()" class="text-rose-deep font-semibold hover:text-rose-dark flex items-center gap-1.5">
+          <span>Lacak Pesanan</span>
+          <span id="myOrderCountBadge" class="bg-rose-soft text-rose-deep text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="openTrackModal()" class="md:hidden relative p-2.5 rounded-full bg-beige text-rose-deep hover:bg-rose-soft transition" title="Lacak Pesanan">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        </button>
+
+        <button onclick="toggleCart(true)" class="relative flex items-center gap-2.5 bg-rose-deep hover:bg-rose-dark text-white px-4 py-2.5 rounded-full text-sm font-semibold shadow-sm transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span class="hidden sm:inline">Keranjang</span>
+          <span id="cartBadge" class="bg-gold text-rose-deep text-xs font-extrabold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden py-12 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-rose-primary/15">
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-rose-soft/50 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-sage-light/70 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 items-center relative z-10">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-rose-primary/25 text-xs font-semibold text-rose-dark shadow-sm">
+          <span>✦</span>
+          <span>Flowers for Every Moment • Kota Metro, Lampung</span>
+        </div>
+        <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold text-rose-deep leading-[1.12]">
+          Rangkai Perasaan Indah di Setiap <span class="italic text-rose-dark">Momen Spesialmu.</span>
+        </h1>
+        <p class="text-stone-600 text-base sm:text-lg max-w-2xl leading-relaxed">
+          Pilihan buket bunga segar, bunga kering, hingga artifisial estetik mulai dari <strong>Rp 35.000</strong>. Dirangkai khusus sesuai tema, warna, dan kartu ucapan personal untuk wisuda, ulang tahun, anniversary, hingga pernikahan.
+        </p>
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#katalog" class="bg-rose-deep hover:bg-rose-dark text-white px-7 py-3.5 rounded-full font-semibold text-sm shadow-md transition flex items-center gap-2">
+            <span>Pilih Buket Sekarang</span>
+            <span>→</span>
+          </a>
+          <button onclick="openTrackModal()" class="bg-white hover:bg-beige text-rose-deep border border-rose-primary/30 px-6 py-3.5 rounded-full font-semibold text-sm transition">
+            Cek Status Pesanan
+          </button>
+        </div>
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-rose-primary/15 max-w-lg">
+          <div>
+            <p class="font-editorial text-2xl font-bold text-rose-deep">5 Varian</p>
+            <p class="text-xs text-stone-500">Segmen Harga Lengkap</p>
+          </div>
+          <div>
+            <p class="font-editorial text-2xl font-bold text-rose-deep">100% Segar</p>
+            <p class="text-xs text-stone-500">Perawatan Chiller Khusus</p>
+          </div>
+          <div>
+            <p class="font-editorial text-2xl font-bold text-rose-deep">Custom</p>
+            <p class="text-xs text-stone-500">Gratis Kartu Ucapan</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="bg-white/90 backdrop-blur p-6 sm:p-8 rounded-3xl border border-rose-primary/20 shadow-xl relative">
+          <div class="flex flex-col items-center text-center">
+            <div id="heroLogoBig" class="mb-4"></div>
+            <h2 class="font-editorial text-3xl font-bold text-rose-deep">BLUMORA Bouquet</h2>
+            <p class="text-xs uppercase tracking-[0.25em] text-rose-dark font-semibold mt-1">Flowers for Every Moment</p>
+            <p class="text-sm text-stone-600 mt-4 leading-relaxed">
+              "Setiap tangkai dirangkai dengan ketelitian dan estetika tinggi agar hadiahmu menjadi kenangan yang tak terlupakan."
+            </p>
+            <div class="w-full mt-6 pt-5 border-t border-stone-100 grid grid-cols-2 gap-3 text-left text-xs">
+              <div class="bg-cream p-3 rounded-2xl">
+                <span class="font-bold text-rose-deep block">📍 Lokasi Kios</span>
+                <span class="text-stone-600">Area Kampus UIN & UM Metro</span>
+              </div>
+              <div class="bg-sage-light p-3 rounded-2xl">
+                <span class="font-bold text-sage-primary block">🚚 Jangkauan Kirim</span>
+                <span class="text-stone-600">Metro, Balam, Lamteng, Lamtim</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <section id="katalog" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-rose-dark">Koleksi Resmi BLUMORA</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-rose-deep mt-1">Katalog 5 Varian Tersegmentasi</h2>
+        <p class="text-stone-600 text-sm mt-2 max-w-xl">Pilih paket buket sesuai momen dan anggaranmu, lalu klik <strong>Pesan & Kustomisasi</strong> untuk memilih bunga, warna kertas, serta pesan kartu ucapan.</p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap gap-2" id="categoryFilters">
+        <button onclick="filterCatalog('all')" data-cat="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-rose-deep text-white transition">Semua (5)</button>
+        <button onclick="filterCatalog('hemat')" data-cat="hemat" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-rose-primary transition">Pelajar & Harian (35k–65k)</button>
+        <button onclick="filterCatalog('wisuda')" data-cat="wisuda" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-rose-primary transition">Wisuda (115k)</button>
+        <button onclick="filterCatalog('eksklusif')" data-cat="eksklusif" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stone-200 hover:border-rose-primary transition">Signature & Bridal (185k–300k)</button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="catalogGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+  </section>
+
+  <!-- Keunggulan & Cara Pesan -->
+  <section id="keunggulan" class="bg-beige/70 py-16 px-4 sm:px-6 lg:px-8 border-y border-rose-primary/15">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-rose-dark">Mengapa BLUMORA?</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-rose-deep mt-1">Kualitas Florist Profesional, Harga Bersahabat</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-3xl border border-rose-primary/15">
+          <div class="w-12 h-12 rounded-2xl bg-rose-soft flex items-center justify-center text-rose-deep font-bold text-xl mb-4">🌿</div>
+          <h3 class="font-bold text-lg text-rose-deep">Sistem Pre-Order & Chiller</h3>
+          <p class="text-sm text-stone-600 mt-2 leading-relaxed">Bunga segar disiapkan khusus sesuai jadwal pesanan dan disimpan di chiller florist sehingga kelopak tetap segar maksimal saat diterima.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-rose-primary/15">
+          <div class="w-12 h-12 rounded-2xl bg-sage-light flex items-center justify-center text-sage-primary font-bold text-xl mb-4">🎨</div>
+          <h3 class="font-bold text-lg text-rose-deep">Bebas Kustom Warna & Ucapan</h3>
+          <p class="text-sm text-stone-600 mt-2 leading-relaxed">Sesuaikan nuansa kertas wrapping cellophane, jenis bunga, tambahan boneka wisuda atau cokelat, serta kartu ucapan cetak berstiker brand.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-rose-primary/15">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-700 font-bold text-xl mb-4">⚡</div>
+          <h3 class="font-bold text-lg text-rose-deep">Pelacakan Pesanan Real-Time</h3>
+          <p class="text-sm text-stone-600 mt-2 leading-relaxed">Pesananmu langsung masuk ke sistem dapur produksi florist kami. Pantau status perangkaian hingga siap diambil atau diantar kurir.</p>
+        </div>
+      </div>
+
+      <div id="cara-pesan" class="mt-14 bg-white rounded-3xl p-6 sm:p-8 border border-rose-primary/20">
+        <h3 class="font-editorial text-2xl font-bold text-rose-deep mb-6 text-center">4 Langkah Mudah Memesan di BLUMORA Bouquet</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+          <div class="flex gap-3.5">
+            <span class="w-8 h-8 rounded-full bg-rose-deep text-white font-bold flex items-center justify-center shrink-0">1</span>
+            <div>
+              <p class="font-bold text-stone-800">Pilih Varian & Kustom</p>
+              <p class="text-stone-500 text-xs mt-1">Pilih 1 dari 5 varian buket, tentukan bunga, warna kertas, dan isi kartu ucapan.</p>
+            </div>
+          </div>
+          <div class="flex gap-3.5">
+            <span class="w-8 h-8 rounded-full bg-rose-deep text-white font-bold flex items-center justify-center shrink-0">2</span>
+            <div>
+              <p class="font-bold text-stone-800">Isi Jadwal & Checkout</p>
+              <p class="text-stone-500 text-xs mt-1">Tentukan tanggal & jam ambil di kios atau kirim kurir, pilih DP 50% atau Lunas.</p>
+            </div>
+          </div>
+          <div class="flex gap-3.5">
+            <span class="w-8 h-8 rounded-full bg-rose-deep text-white font-bold flex items-center justify-center shrink-0">3</span>
+            <div>
+              <p class="font-bold text-stone-800">Konfirmasi & Perangkaian</p>
+              <p class="text-stone-500 text-xs mt-1">Admin menerima pesananmu secara langsung dan tim florist segera merangkai buketmu.</p>
+            </div>
+          </div>
+          <div class="flex gap-3.5">
+            <span class="w-8 h-8 rounded-full bg-rose-deep text-white font-bold flex items-center justify-center shrink-0">4</span>
+            <div>
+              <p class="font-bold text-stone-800">Buket Siap Momen Spesial</p>
+              <p class="text-stone-500 text-xs mt-1">Dikemas rapi dengan paper bag / box eksklusif dan siap diberikan kepada orang tersayang.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-rose-deep text-cream/90 py-12 px-4 sm:px-6 lg:px-8 mt-auto">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <div id="footerLogo"></div>
+          <div>
+            <p class="font-editorial text-2xl font-bold text-white leading-none">BLUMORA Bouquet</p>
+            <p class="text-xs text-rose-soft">Flowers for Every Moment</p>
+          </div>
+        </div>
+        <p class="text-xs text-cream/75 leading-relaxed">
+          Usaha rangkaian bunga kreatif mahasiswa Fakultas Ekonomi dan Bisnis Islam, UIN Jurai Siwo Lampung — Kota Metro.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-bold text-white mb-3">Layanan & Pengiriman</h4>
+        <ul class="space-y-1.5 text-xs text-cream/80">
+          <li>• Kios Utama: Sekitar Kampus UIN Metro & UM Metro</li>
+          <li>• Pengiriman Lokal: Seluruh Wilayah Kota Metro</li>
+          <li>• Jangkauan Luar Kota: Bandar Lampung, Lampung Tengah & Lampung Timur</li>
+          <li>• Jam Operasional: 08.00 – 21.00 WIB</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-white mb-3">Hubungi Admin Florist</h4>
+        <ul class="space-y-1.5 text-xs text-cream/80">
+          <li>• WhatsApp Utama: 0857-8388-0414 (Muhammad Ilyas)</li>
+          <li>• Admin Pemasaran: 0858-4002-4265 (Daffa Hafizh)</li>
+          <li>• Admin Produksi: 0857-6497-4074 (Irana Wiji)</li>
+          <li class="pt-2">
+            <a href="admin.html" target="_blank" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+              <span>🔐 Buka Dashboard Admin (admin.html)</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: BOUQUET CUSTOMIZER -->
+  <div id="customizerModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-rose-primary/20 my-8">
+      <div class="bg-cream px-6 py-4 border-b border-rose-primary/15 flex items-center justify-between">
+        <div>
+          <span id="custSegmentBadge" class="text-[11px] font-bold uppercase tracking-wider text-rose-dark">Segmen</span>
+          <h3 id="custTitle" class="font-editorial text-2xl font-bold text-rose-deep">Nama Buket</h3>
+        </div>
+        <button onclick="closeCustomizer()" class="w-9 h-9 rounded-full bg-white hover:bg-rose-soft text-stone-600 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <form id="customizerForm" onsubmit="addToCartFromModal(event)" class="p-6 space-y-5 max-h-[78vh] overflow-y-auto">
+        <input type="hidden" id="custProductId" />
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1.5">1. Pilih Jenis Bunga / Rangkaian</label>
+            <select id="custFlower" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-rose-primary bg-white"></select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1.5">2. Nuansa Warna Wrapping</label>
+            <select id="custWrap" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-rose-primary bg-white">
+              <option value="Dusty Rose & Cream (Signature)">Dusty Rose & Cream (Signature)</option>
+              <option value="Sage Green & Ivory">Sage Green & Ivory</option>
+              <option value="Midnight Black & Gold">Midnight Black & Gold</option>
+              <option value="Soft Lilac & White">Soft Lilac & White</option>
+              <option value="Terracotta & Latte">Terracotta & Latte</option>
+              <option value="Sky Blue & White">Sky Blue & White</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1.5">3. Tambahan Aksesori / Topper (Opsional)</label>
+          <select id="custAddon" onchange="updateCustomizerTotal()" class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-rose-primary bg-white">
+            <option value="0|Tanpa Tambahan (Sesuai Paket)">Tanpa Tambahan (Sesuai Paket Dasar)</option>
+            <option value="15000|Boneka Wisuda Mini (+Rp 15.000)">Boneka Wisuda Mini (+Rp 15.000)</option>
+            <option value="12000|Cokelat Topper Spesial (+Rp 12.000)">Cokelat Topper Spesial (+Rp 12.000)</option>
+            <option value="15000|Upgrade Box Buket Eksklusif (+Rp 15.000)">Upgrade Box Buket Eksklusif (+Rp 15.000)</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-bold text-stone-700">4. Isi Kartu Ucapan (Gratis)</label>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="fillTemplateCard('wisuda')" class="text-[11px] bg-beige hover:bg-rose-soft text-rose-deep px-2 py-0.5 rounded-md font-medium">Template Wisuda</button>
+              <button type="button" onclick="fillTemplateCard('ultah')" class="text-[11px] bg-beige hover:bg-rose-soft text-rose-deep px-2 py-0.5 rounded-md font-medium">Ultah</button>
+              <button type="button" onclick="fillTemplateCard('anniv')" class="text-[11px] bg-beige hover:bg-rose-soft text-rose-deep px-2 py-0.5 rounded-md font-medium">Anniversary</button>
+            </div>
+          </div>
+          <textarea id="custCard" rows="2" placeholder="Tulis pesan manis untuk penerima buket di sini..." class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm focus:outline-none focus:border-rose-primary"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-stone-100">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-bold text-stone-700">Jumlah:</span>
+            <div class="flex items-center border border-stone-300 rounded-xl overflow-hidden">
+              <button type="button" onclick="changeCustQty(-1)" class="px-3 py-1.5 bg-stone-50 hover:bg-stone-100 font-bold">−</button>
+              <input id="custQty" type="number" value="1" min="1" max="50" onchange="updateCustomizerTotal()" class="w-12 text-center text-sm font-bold focus:outline-none" />
+              <button type="button" onclick="changeCustQty(1)" class="px-3 py-1.5 bg-stone-50 hover:bg-stone-100 font-bold">+</button>
+            </div>
+          </div>
+
+          <div class="text-right">
+            <span class="text-xs text-stone-500 block">Subtotal Item</span>
+            <span id="custTotalPrice" class="font-editorial text-2xl font-bold text-rose-deep">Rp 0</span>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-rose-deep hover:bg-rose-dark text-white py-3.5 rounded-2xl font-semibold text-sm shadow-md transition">
+          + Masukkan ke Keranjang Pesanan
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER CART & CHECKOUT DRAWER -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex justify-end">
+    <div class="bg-white w-full max-w-lg h-full flex flex-col shadow-2xl">
+      <div class="bg-cream px-6 py-4 border-b border-rose-primary/15 flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-2xl font-bold text-rose-deep">Keranjang & Checkout</h3>
+          <p class="text-xs text-stone-500">Pesanan langsung terkirim ke Dashboard Admin BLUMORA</p>
+        </div>
+        <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-white hover:bg-rose-soft text-stone-600 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 space-y-6">
+        <div id="cartItemsContainer" class="space-y-3"></div>
+
+        <form id="checkoutForm" onsubmit="submitCustomerOrder(event)" class="space-y-4 pt-4 border-t border-stone-200 hidden">
+          <h4 class="font-bold text-sm text-rose-deep uppercase tracking-wider">Data Pemesan & Pengiriman</h4>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Lengkap Pemesan *</label>
+              <input id="chkName" type="text" required placeholder="Contoh: Aulia Rahma" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:border-rose-primary" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">No. WhatsApp Aktif *</label>
+              <input id="chkPhone" type="tel" required placeholder="Contoh: 085712345678" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:border-rose-primary" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Tanggal Ambil / Kirim *</label>
+              <input id="chkDate" type="date" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:border-rose-primary" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Jam *</label>
+              <input id="chkTime" type="time" value="10:00" required class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:border-rose-primary" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Metode Pengambilan / Pengiriman *</label>
+            <select id="chkDelivery" onchange="renderCart()" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:border-rose-primary bg-white">
+              <option value="0|Ambil di Kios Kota Metro">Ambil Sendiri di Kios Kota Metro (Gratis)</option>
+              <option value="10000|Kurir Lokal Kota Metro">Antar Kurir Lokal Kota Metro (+Rp 10.000)</option>
+              <option value="25000|Pengiriman Luar Kota (Balam/Lamteng/Lamtim)">Pengiriman Area Lampung Lainnya (+Rp 25.000)</option>
+            </select>
+          </div>
+
+          <div id="addressWrapper" class="hidden">
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Alamat Lengkap Pengiriman *</label>
+            <textarea id="chkAddress" rows="2" placeholder="Nama jalan, nomor rumah/kos, patokan kampus/kelurahan..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:border-rose-primary"></textarea>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Metode Pembayaran</label>
+              <select id="chkPayMethod" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:border-rose-primary bg-white">
+                <option value="QRIS BLUMORA">QRIS (Semua E-Wallet & M-Banking)</option>
+                <option value="Transfer Bank Syariah Indonesia (BSI)">Transfer Bank BSI</option>
+                <option value="DANA / ShopeePay / GoPay">DANA / ShopeePay / GoPay</option>
+                <option value="Tunai di Kios">Tunai di Kios (Khusus Ambil Langsung)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Skema Pembayaran</label>
+              <select id="chkPayType" onchange="renderCart()" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm focus:outline-none focus:border-rose-primary bg-white">
+                <option value="DP 50% Pre-Order">DP 50% (Pre-Order)</option>
+                <option value="Lunas 100%">Bayar Lunas 100%</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-cream p-4 rounded-2xl space-y-1.5 text-sm border border-rose-primary/20">
+            <div class="flex justify-between text-stone-600">
+              <span>Subtotal Buket</span>
+              <span id="summarySubtotal">Rp 0</span>
+            </div>
+            <div class="flex justify-between text-stone-600">
+              <span>Ongkos Kirim</span>
+              <span id="summaryShipping">Rp 0</span>
+            </div>
+            <div class="flex justify-between font-bold text-base text-rose-deep pt-2 border-t border-rose-primary/15">
+              <span>Total Tagihan</span>
+              <span id="summaryTotal">Rp 0</span>
+            </div>
+            <div class="flex justify-between text-xs font-semibold text-sage-primary pt-1">
+              <span>Nominal Transfer Sekarang (<span id="summaryPayLabel">DP 50%</span>)</span>
+              <span id="summaryPayNow">Rp 0</span>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-rose-deep hover:bg-rose-dark text-white py-3.5 rounded-2xl font-bold text-sm shadow-lg transition">
+            Buat Pesanan Sekarang ✓
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: RECEIPT & WHATSAPP CONFIRMATION -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-rose-primary/20 my-8">
+      <div class="bg-sage-light px-6 py-5 text-center border-b border-sage-primary/20">
+        <div class="w-12 h-12 rounded-full bg-sage-primary text-white flex items-center justify-center mx-auto text-2xl font-bold mb-2">✓</div>
+        <h3 class="font-editorial text-2xl font-bold text-rose-deep">Pesanan Berhasil Dibuat!</h3>
+        <p class="text-xs text-stone-600 mt-1">Data pesananmu telah otomatis masuk ke sistem Admin BLUMORA.</p>
+      </div>
+
+      <div id="receiptBody" class="p-6 space-y-4 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ORDER TRACKING -->
+  <div id="trackModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-rose-primary/20 my-8">
+      <div class="bg-cream px-6 py-4 border-b border-rose-primary/15 flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-2xl font-bold text-rose-deep">Lacak Status Pesanan</h3>
+          <p class="text-xs text-stone-500">Status diperbarui secara real-time oleh tim florist BLUMORA</p>
+        </div>
+        <button onclick="closeTrackModal()" class="w-9 h-9 rounded-full bg-white hover:bg-rose-soft text-stone-600 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[78vh] overflow-y-auto">
+        <div class="flex gap-2">
+          <input id="trackSearchInput" type="text" placeholder="Cari Kode Pesanan (BLM-...) atau No. WhatsApp..." oninput="renderTrackedOrders()" class="flex-1 rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:border-rose-primary" />
+          <button onclick="renderTrackedOrders()" class="bg-rose-deep text-white px-4 py-2.5 rounded-xl text-sm font-semibold">Cari</button>
+        </div>
+
+        <div id="trackedOrdersList" class="space-y-4"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-rose-deep text-white px-5 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5">
+    <span class="text-gold">✦</span>
+    <span id="toastMsg">Notifikasi</span>
+  </div>
+
+  <script>
+    
+// ==========================================
+// BLUMORA BOUQUET - SHARED INTEGRATION ENGINE
+// ==========================================
+const STORAGE_KEYS = {
+  ORDERS: 'blumora_orders_v1',
+  CATALOG: 'blumora_catalog_v1',
+  FIREBASE_URL: 'blumora_firebase_url_v1',
+  ADMIN_AUTH: 'blumora_admin_auth_v1'
+};
+
+const DEFAULT_CATALOG = [
+  {
+    id: 'petite',
+    name: 'Blumora Petite',
+    subtitle: 'Mini Bouquet',
+    segment: 'Pelajar & Budget-Friendly',
+    category: 'hemat',
+    price: 35000,
+    hpp: 25000,
+    targetMonthly: 220,
+    available: true,
+    badge: 'Terlaris Pelajar',
+    stemInfo: '2 Tangkai Artifisial',
+    description: 'Buket mini 2 tangkai bunga artifisial satin/flanel pilihan dengan daun filler & wrapping estetik untuk hadiah spontan yang berkesan.',
+    flowers: ['Mawar Satin Pastel', 'Tulip Flanel Lembut', 'Daisy Artifisial', 'Mix Satin & Baby Breath'],
+    includedExtras: 'Gratis Kartu Ucapan & Stiker Brand',
+    colorTheme: '#F4DCE2',
+    accentColor: '#C28599'
+  },
+  {
+    id: 'sweet',
+    name: 'Blumora Sweet',
+    subtitle: 'Daily Bouquet',
+    segment: 'Mahasiswa & Hadiah Harian',
+    category: 'hemat',
+    price: 65000,
+    hpp: 45000,
+    targetMonthly: 190,
+    available: true,
+    badge: 'Favorit Kampus',
+    stemInfo: '5 Tangkai Segar / Kering',
+    description: 'Buket 5 tangkai bunga segar (mawar/gerbera) atau bunga kering estetik dipadukan dengan baby\'s breath segar & pita satin lembut.',
+    flowers: ['Mawar Segar (Fresh)', 'Gerbera / Aster Segar', 'Bunga Kering (Dried Flower)', 'Mix Mawar & Gerbera'],
+    includedExtras: 'Baby\'s Breath + Pita Satin + Kartu Ucapan',
+    colorTheme: '#E8EFEA',
+    accentColor: '#5E7A66'
+  },
+  {
+    id: 'joy',
+    name: 'Blumora Joy',
+    subtitle: 'Graduation Bouquet',
+    segment: 'Wisuda & Perayaan Momen',
+    category: 'wisuda',
+    price: 115000,
+    hpp: 80000,
+    targetMonthly: 160,
+    available: true,
+    badge: 'Spesial Wisuda',
+    stemInfo: '8 Tangkai Segar + Bonus',
+    description: 'Buket 8 tangkai mawar atau gerbera segar pilihan lengkap dengan boneka wisuda mini atau cokelat topper & balutan cellophane premium.',
+    flowers: ['Mawar Merah & Putih Segar', 'Gerbera Cerah Segar', 'Mawar Pink Soft Segar', 'Mix Mawar & Aster'],
+    includedExtras: 'Termasuk Boneka Wisuda Mini / Cokelat + Cellophane Premium',
+    colorTheme: '#F6E8D7',
+    accentColor: '#B8844C'
+  },
+  {
+    id: 'luxe',
+    name: 'Blumora Luxe',
+    subtitle: 'Signature Bouquet',
+    segment: 'Pasangan & Pekerja Muda',
+    category: 'eksklusif',
+    price: 185000,
+    hpp: 130000,
+    targetMonthly: 120,
+    available: true,
+    badge: 'Signature',
+    stemInfo: '15 Tangkai Mawar & Lily',
+    description: 'Rangkaian mewah 15 tangkai mawar & lily segar atau flower box elegan dengan pita ganda eksklusif untuk perayaan anniversary.',
+    flowers: ['Mawar & Lily Putih Segar', 'Full Mawar Merah Premium', 'Flower Box Mawar & Lily', 'Mawar Peach & Lily'],
+    includedExtras: 'Pita Ganda Eksklusif + Paper Bag Premium + Kartu Ucapan',
+    colorTheme: '#EFE3EC',
+    accentColor: '#8E5272'
+  },
+  {
+    id: 'royal',
+    name: 'Blumora Royal',
+    subtitle: 'Bridal & Custom',
+    segment: 'Pengantin & Acara Khusus',
+    category: 'eksklusif',
+    price: 300000,
+    hpp: 210000,
+    targetMonthly: 60,
+    available: true,
+    badge: 'Eksklusif VIP',
+    stemInfo: '25 Tangkai Pilihan VIP',
+    description: 'Rangkaian istimewa 25 tangkai mawar & lily segar kualitas terbaik dengan desain custom eksklusif dan box premium untuk pernikahan & acara khusus.',
+    flowers: ['Bridal White Rose & Lily', 'Royal Red Rose & Casablanca', 'Custom Tema Warna Pilihan', 'Pastel Romantic Bouquet'],
+    includedExtras: 'Box Eksklusif VIP + Desain Custom + Prioritas Pengiriman',
+    colorTheme: '#F5E1E4',
+    accentColor: '#7D3549'
+  }
+];
+
+const INITIAL_DEMO_ORDERS = [
+  {
+    id: 'BLM-2612-1041',
+    createdAt: new Date(Date.now() - 1000 * 60 * 145).toISOString(),
+    customerName: 'Nabila Putri',
+    customerPhone: '085768123490',
+    deliveryMethod: 'Ambil di Kios Kota Metro',
+    shippingCost: 0,
+    address: 'Pengambilan langsung di Kios BLUMORA (Dekat Kampus UIN Metro)',
+    scheduleDate: '2026-12-15',
+    scheduleTime: '10:00',
+    paymentMethod: 'QRIS / Transfer BSI',
+    paymentType: 'Lunas 100%',
+    paymentStatus: 'Lunas 100%',
+    orderStatus: 'Sedang Dirangkai',
+    subtotal: 115000,
+    total: 115000,
+    items: [
+      {
+        productId: 'joy',
+        name: 'Blumora Joy (Graduation Bouquet)',
+        flower: 'Mawar Pink Soft Segar',
+        wrapColor: 'Dusty Rose & Cream (Signature)',
+        addon: 'Boneka Wisuda Mini (Termasuk)',
+        addonPrice: 0,
+        cardMessage: 'Selamat Sidang Skripsi & Wisuda ya Kak! Sukses selalu ke depannya.',
+        qty: 1,
+        unitPrice: 115000
+      }
+    ]
+  },
+  {
+    id: 'BLM-2612-1042',
+    createdAt: new Date(Date.now() - 1000 * 60 * 42).toISOString(),
+    customerName: 'Rizky Pratama',
+    customerPhone: '082177459812',
+    deliveryMethod: 'Kurir Lokal Kota Metro',
+    shippingCost: 10000,
+    address: 'Jl. Ki Hajar Dewantara No. 45, Iringmulyo, Metro Timur',
+    scheduleDate: '2026-12-15',
+    scheduleTime: '15:30',
+    paymentMethod: 'DANA / E-Wallet',
+    paymentType: 'DP 50% Pre-Order',
+    paymentStatus: 'DP 50% Lunas',
+    orderStatus: 'Menunggu Konfirmasi',
+    subtotal: 185000,
+    total: 195000,
+    items: [
+      {
+        productId: 'luxe',
+        name: 'Blumora Luxe (Signature Bouquet)',
+        flower: 'Mawar & Lily Putih Segar',
+        wrapColor: 'Midnight Black & Gold',
+        addon: 'Cokelat Topper Spesial (+Rp 12.000)',
+        addonPrice: 12000,
+        cardMessage: 'Happy 2nd Anniversary sayang, terima kasih sudah selalu ada.',
+        qty: 1,
+        unitPrice: 197000
+      }
+    ]
+  }
+];
+
+const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('blumora_bouquet_sync') : null;
+
+function formatRupiah(num) {
+  return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+}
+
+function formatDateTime(isoString) {
+  try {
+    const d = new Date(isoString);
+    return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) + ' • ' +
+           d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  } catch (e) {
+    return isoString;
+  }
+}
+
+function readWindowBackup() {
+  try {
+    if (window.name && window.name.startsWith('BLUMORA_STATE:')) {
+      return JSON.parse(window.name.slice('BLUMORA_STATE:'.length));
+    }
+  } catch (e) {}
+  return null;
+}
+
+function writeWindowBackup(orders, catalog) {
+  try {
+    window.name = 'BLUMORA_STATE:' + JSON.stringify({
+      orders: orders || getOrders(),
+      catalog: catalog || getCatalog()
+    });
+  } catch (e) {}
+}
+
+function getCatalog() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.CATALOG);
+    if (raw) return JSON.parse(raw);
+    const backup = readWindowBackup();
+    if (backup && Array.isArray(backup.catalog)) return backup.catalog;
+    localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(DEFAULT_CATALOG));
+    return JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+  } catch (e) {
+    const backup = readWindowBackup();
+    if (backup && Array.isArray(backup.catalog)) return backup.catalog;
+    return JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+  }
+}
+
+function saveCatalog(catalog) {
+  try {
+    localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(catalog));
+  } catch (e) {}
+  writeWindowBackup(null, catalog);
+  notifySync('CATALOG_UPDATED', catalog);
+}
+
+function getOrders() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.ORDERS);
+    if (raw) return JSON.parse(raw);
+    const backup = readWindowBackup();
+    if (backup && Array.isArray(backup.orders)) return backup.orders;
+    localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(INITIAL_DEMO_ORDERS));
+    return JSON.parse(JSON.stringify(INITIAL_DEMO_ORDERS));
+  } catch (e) {
+    const backup = readWindowBackup();
+    if (backup && Array.isArray(backup.orders)) return backup.orders;
+    return JSON.parse(JSON.stringify(INITIAL_DEMO_ORDERS));
+  }
+}
+
+function saveOrders(orders, eventType = 'ORDERS_UPDATED', payload = null) {
+  try {
+    localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+  } catch (e) {}
+  writeWindowBackup(orders, null);
+  notifySync(eventType, payload || orders);
+  pushToFirebaseIfConfigured(orders);
+}
+
+function notifySync(type, data) {
+  if (syncChannel) {
+    syncChannel.postMessage({ type, data, timestamp: Date.now() });
+  }
+}
+
+function getFirebaseUrl() {
+  try {
+    return (localStorage.getItem(STORAGE_KEYS.FIREBASE_URL) || '').trim().replace(/\/$/, '');
+  } catch (e) {
+    return '';
+  }
+}
+
+async function pushToFirebaseIfConfigured(orders) {
+  const fbUrl = getFirebaseUrl();
+  if (!fbUrl) return;
+  try {
+    await fetch(`${fbUrl}/blumora_orders.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(orders)
+    });
+  } catch (err) {}
+}
+
+async function pullFromFirebaseIfConfigured() {
+  const fbUrl = getFirebaseUrl();
+  if (!fbUrl) return null;
+  try {
+    const res = await fetch(`${fbUrl}/blumora_orders.json`);
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (Array.isArray(data) && data.length > 0) {
+      const currentRaw = localStorage.getItem(STORAGE_KEYS.ORDERS);
+      const newRaw = JSON.stringify(data);
+      if (currentRaw !== newRaw) {
+        localStorage.setItem(STORAGE_KEYS.ORDERS, newRaw);
+        return data;
+      }
+    }
+  } catch (err) {}
+  return null;
+}
+
+function encodeOrderSyncCode(order) {
+  try {
+    const jsonStr = JSON.stringify(order);
+    const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+    return `BLUMORA-SYNC:${b64}`;
+  } catch (e) {
+    return '';
+  }
+}
+
+function decodeOrderSyncCode(inputText) {
+  try {
+    const match = inputText.match(/BLUMORA-SYNC:([A-Za-z0-9+/=]+)/);
+    if (!match) return null;
+    const jsonStr = decodeURIComponent(escape(atob(match[1])));
+    const obj = JSON.parse(jsonStr);
+    if (obj && obj.id && obj.customerName && Array.isArray(obj.items)) {
+      return obj;
+    }
+    return null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function getBlumoraLogoSVG(size = 44) {
+  return `
+  <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="60" cy="60" r="58" fill="#FAF0E4" stroke="#C28599" stroke-width="2.5"/>
+    <path d="M60 88C60 72 56 58 46 44M60 88C60 70 60 52 60 35M60 88C60 72 64 58 74 44M60 88C54 76 46 66 38 56M60 88C66 76 74 66 82 56" stroke="#A6687C" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="60" cy="33" r="7" fill="#E8B4C4" stroke="#A6687C" stroke-width="1.8"/>
+    <circle cx="45" cy="43" r="6" fill="#F2CED8" stroke="#A6687C" stroke-width="1.8"/>
+    <circle cx="75" cy="43" r="6" fill="#F2CED8" stroke="#A6687C" stroke-width="1.8"/>
+    <circle cx="37" cy="55" r="5" fill="#E8B4C4" stroke="#A6687C" stroke-width="1.6"/>
+    <circle cx="83" cy="55" r="5" fill="#E8B4C4" stroke="#A6687C" stroke-width="1.6"/>
+    <path d="M48 73C54 76 66 76 72 73" stroke="#C28599" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M53 75L47 85M67 75L73 85" stroke="#C28599" stroke-width="2" stroke-linecap="round"/>
+    <path d="M24 38L26 42L30 44L26 46L24 50L22 46L18 44L22 42L24 38Z" fill="#C28599"/>
+    <path d="M96 38L98 42L102 44L98 46L96 50L94 46L90 44L94 42L96 38Z" fill="#C28599"/>
+  </svg>`;
+}
+
+function getBouquetIllustrationSVG(id) {
+  const arts = {
+    petite: `
+      <svg viewBox="0 0 240 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="100" r="76" fill="#FFF8F9" opacity="0.85"/>
+        <path d="M82 88L120 168L158 88C140 96 100 96 82 88Z" fill="#E9C7D1" stroke="#A6687C" stroke-width="2"/>
+        <path d="M92 84L120 154L148 84" fill="#FAF0E4" stroke="#C28599" stroke-width="1.5"/>
+        <circle cx="107" cy="74" r="15" fill="#D98FA6" stroke="#8C4A60" stroke-width="2"/>
+        <path d="M102 74C102 70 112 70 112 74C112 78 104 79 104 74" stroke="#FFF" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="133" cy="74" r="15" fill="#EBB4C4" stroke="#8C4A60" stroke-width="2"/>
+        <path d="M128 74C128 70 138 70 138 74C138 78 130 79 130 74" stroke="#FFF" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M120 82V54M114 62L120 54L126 62" stroke="#5E7A66" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="120" cy="52" r="3" fill="#FFF" stroke="#5E7A66" stroke-width="1.5"/>
+        <path d="M106 128C115 133 125 133 134 128" stroke="#8C4A60" stroke-width="3" stroke-linecap="round"/>
+        <path d="M115 131L107 146M125 131L133 146" stroke="#8C4A60" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`,
+    sweet: `
+      <svg viewBox="0 0 240 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="100" r="78" fill="#F7FBF8" opacity="0.85"/>
+        <path d="M74 86L120 172L166 86C142 96 98 96 74 86Z" fill="#C7D9CC" stroke="#4D6B56" stroke-width="2"/>
+        <path d="M86 82L120 156L154 82" fill="#FAF6F0" stroke="#7A9A83" stroke-width="1.5"/>
+        <circle cx="96" cy="76" r="13" fill="#E295AC" stroke="#8C4A60" stroke-width="1.8"/>
+        <circle cx="120" cy="64" r="15" fill="#C28599" stroke="#8C4A60" stroke-width="2"/>
+        <circle cx="144" cy="76" r="13" fill="#E295AC" stroke="#8C4A60" stroke-width="1.8"/>
+        <circle cx="106" cy="86" r="12" fill="#F4C7D4" stroke="#8C4A60" stroke-width="1.8"/>
+        <circle cx="134" cy="86" r="12" fill="#F4C7D4" stroke="#8C4A60" stroke-width="1.8"/>
+        <circle cx="88" cy="62" r="3" fill="#FFF" stroke="#5E7A66" stroke-width="1.5"/>
+        <circle cx="152" cy="62" r="3" fill="#FFF" stroke="#5E7A66" stroke-width="1.5"/>
+        <circle cx="120" cy="46" r="3.5" fill="#FFF" stroke="#5E7A66" stroke-width="1.5"/>
+        <path d="M104 130C114 135 126 135 136 130" stroke="#4D6B56" stroke-width="3" stroke-linecap="round"/>
+        <path d="M114 133L105 149M126 133L135 149" stroke="#4D6B56" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`,
+    joy: `
+      <svg viewBox="0 0 240 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="100" r="80" fill="#FFFBF5" opacity="0.85"/>
+        <path d="M68 84L120 176L172 84C144 96 96 96 68 84Z" fill="#EBD3B5" stroke="#9C6B38" stroke-width="2"/>
+        <path d="M80 80L120 158L160 80" fill="#FFFDF9" stroke="#C8A26B" stroke-width="1.5"/>
+        <circle cx="92" cy="74" r="13" fill="#D97B93" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="114" cy="62" r="14" fill="#C25975" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="138" cy="66" r="13" fill="#E89CB0" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="102" cy="86" r="12" fill="#F2BAC9" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="126" cy="84" r="12" fill="#D97B93" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="152" cy="82" r="12" fill="#C68B59" stroke="#6E4423" stroke-width="1.8"/>
+        <circle cx="143" cy="73" r="4" fill="#C68B59" stroke="#6E4423" stroke-width="1.5"/>
+        <circle cx="161" cy="73" r="4" fill="#C68B59" stroke="#6E4423" stroke-width="1.5"/>
+        <path d="M141 68L152 63L163 68L152 72L141 68Z" fill="#2D2926"/>
+        <path d="M161 68V75" stroke="#E5B84B" stroke-width="1.5"/>
+        <path d="M102 132C114 138 126 138 138 132" stroke="#9C6B38" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>`,
+    luxe: `
+      <svg viewBox="0 0 240 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="100" r="82" fill="#FDF7FA" opacity="0.9"/>
+        <path d="M62 82L120 178L178 82C146 96 94 96 62 82Z" fill="#4A2535" stroke="#2D1420" stroke-width="2"/>
+        <path d="M76 78L120 160L164 78" fill="#FAF0E4" stroke="#C8A26B" stroke-width="1.8"/>
+        <path d="M120 42L126 56L140 56L129 65L133 78L120 70L107 78L111 65L100 56L114 56L120 42Z" fill="#FFF" stroke="#C8A26B" stroke-width="1.8"/>
+        <circle cx="92" cy="70" r="14" fill="#B84A68" stroke="#6B1D33" stroke-width="1.8"/>
+        <circle cx="148" cy="70" r="14" fill="#B84A68" stroke="#6B1D33" stroke-width="1.8"/>
+        <circle cx="104" cy="86" r="13" fill="#D97B93" stroke="#6B1D33" stroke-width="1.8"/>
+        <circle cx="136" cy="86" r="13" fill="#D97B93" stroke="#6B1D33" stroke-width="1.8"/>
+        <circle cx="120" cy="88" r="13" fill="#9E3350" stroke="#6B1D33" stroke-width="1.8"/>
+        <path d="M100 132C113 139 127 139 140 132" stroke="#C8A26B" stroke-width="4" stroke-linecap="round"/>
+        <path d="M112 136L102 154M128 136L138 154" stroke="#C8A26B" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+    royal: `
+      <svg viewBox="0 0 240 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="100" r="84" fill="#FFF9FA" opacity="0.9"/>
+        <path d="M106 32L112 42L120 30L128 42L134 32L132 46H108L106 32Z" fill="#E5B84B" stroke="#9C6B38" stroke-width="1.5"/>
+        <rect x="82" y="108" width="76" height="64" rx="8" fill="#FAF0E4" stroke="#C8A26B" stroke-width="2.2"/>
+        <rect x="78" y="102" width="84" height="12" rx="4" fill="#C28599" stroke="#7D3549" stroke-width="1.8"/>
+        <path d="M120 102V172" stroke="#C8A26B" stroke-width="4"/>
+        <circle cx="88" cy="86" r="14" fill="#F4C7D4" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="152" cy="86" r="14" fill="#F4C7D4" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="104" cy="70" r="15" fill="#C25975" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="136" cy="70" r="15" fill="#C25975" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="120" cy="84" r="16" fill="#9E3350" stroke="#5C192C" stroke-width="2"/>
+        <circle cx="120" cy="58" r="12" fill="#FFF" stroke="#C8A26B" stroke-width="1.8"/>
+      </svg>`
+  };
+  return arts[id] || arts.sweet;
+}
+
+
+    let catalogData = getCatalog();
+    let cart = [];
+    let activeCategory = 'all';
+    const MY_ORDER_IDS_KEY = 'blumora_customer_my_ids';
+
+    function getMyOrderIds() {
+      try {
+        return JSON.parse(localStorage.getItem(MY_ORDER_IDS_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveMyOrderId(id) {
+      const ids = getMyOrderIds();
+      if (!ids.includes(id)) {
+        ids.unshift(id);
+        try { localStorage.setItem(MY_ORDER_IDS_KEY, JSON.stringify(ids)); } catch (e) {}
+      }
+      updateMyOrderBadge();
+    }
+
+    function updateMyOrderBadge() {
+      const allOrders = getOrders();
+      const myIds = getMyOrderIds();
+      const count = allOrders.filter(o => myIds.includes(o.id)).length;
+      document.getElementById('myOrderCountBadge').textContent = count;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    function filterCatalog(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('bg-rose-deep', 'text-white');
+          btn.classList.remove('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+        } else {
+          btn.classList.remove('bg-rose-deep', 'text-white');
+          btn.classList.add('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+        }
+      });
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      catalogData = getCatalog();
+      const grid = document.getElementById('catalogGrid');
+      const filtered = activeCategory === 'all'
+        ? catalogData
+        : catalogData.filter(item => item.category === activeCategory);
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white rounded-3xl border border-rose-primary/15 overflow-hidden flex flex-col card-hover ${!item.available ? 'opacity-75' : ''}">
+          <div class="h-52 relative flex items-center justify-center p-4" style="background: linear-gradient(135deg, ${item.colorTheme}, #FAF6F0);">
+            <span class="absolute top-3.5 left-3.5 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[11px] font-bold text-rose-deep shadow-sm">
+              ${item.badge}
+            </span>
+            <span class="absolute top-3.5 right-3.5 ${item.available ? 'bg-sage-light text-sage-primary' : 'bg-red-100 text-red-700'} px-2.5 py-1 rounded-full text-[11px] font-bold">
+              ${item.available ? '● Tersedia' : '● Slot Penuh'}
+            </span>
+            <div class="w-44 h-44">
+              ${getBouquetIllustrationSVG(item.id)}
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-rose-dark">${item.segment}</span>
+                <h3 class="font-editorial text-2xl font-bold text-rose-deep leading-tight">${item.name}</h3>
+                <p class="text-xs text-stone-500 font-medium">${item.subtitle} • ${item.stemInfo}</p>
+              </div>
+              <div class="text-right">
+                <span class="font-editorial text-2xl font-bold text-rose-deep block">${formatRupiah(item.price)}</span>
+              </div>
+            </div>
+
+            <p class="text-sm text-stone-600 mt-3 leading-relaxed flex-1">
+              ${item.description}
+            </p>
+
+            <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-sage-primary font-medium">
+              ✓ ${item.includedExtras}
+            </div>
+
+            <button
+              onclick="openCustomizer('${item.id}')"
+              ${!item.available ? 'disabled' : ''}
+              class="mt-5 w-full py-3 rounded-2xl font-semibold text-sm transition flex items-center justify-center gap-2 ${item.available ? 'bg-rose-deep hover:bg-rose-dark text-white shadow-sm' : 'bg-stone-200 text-stone-500 cursor-not-allowed'}">
+              <span>${item.available ? 'Pesan & Kustomisasi' : 'Slot Hari Ini Penuh'}</span>
+              ${item.available ? '<span>→</span>' : ''}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    let currentCustProduct = null;
+
+    function openCustomizer(productId) {
+      currentCustProduct = catalogData.find(p => p.id === productId);
+      if (!currentCustProduct) return;
+
+      document.getElementById('custProductId').value = currentCustProduct.id;
+      document.getElementById('custSegmentBadge').textContent = currentCustProduct.segment;
+      document.getElementById('custTitle').textContent = `${currentCustProduct.name} (${formatRupiah(currentCustProduct.price)})`;
+
+      const flowerSelect = document.getElementById('custFlower');
+      flowerSelect.innerHTML = currentCustProduct.flowers.map(f => `<option value="${f}">${f}</option>`).join('');
+
+      document.getElementById('custAddon').value = '0|Tanpa Tambahan (Sesuai Paket)';
+      document.getElementById('custCard').value = '';
+      document.getElementById('custQty').value = 1;
+      updateCustomizerTotal();
+
+      document.getElementById('customizerModal').classList.remove('hidden');
+    }
+
+    function closeCustomizer() {
+      document.getElementById('customizerModal').classList.add('hidden');
+    }
+
+    function changeCustQty(delta) {
+      const input = document.getElementById('custQty');
+      let val = parseInt(input.value || '1', 10) + delta;
+      if (val < 1) val = 1;
+      if (val > 50) val = 50;
+      input.value = val;
+      updateCustomizerTotal();
+    }
+
+    function updateCustomizerTotal() {
+      if (!currentCustProduct) return;
+      const addonVal = document.getElementById('custAddon').value.split('|');
+      const addonPrice = parseInt(addonVal[0] || '0', 10);
+      const qty = parseInt(document.getElementById('custQty').value || '1', 10);
+      const total = (currentCustProduct.price + addonPrice) * qty;
+      document.getElementById('custTotalPrice').textContent = formatRupiah(total);
+    }
+
+    function fillTemplateCard(type) {
+      const templates = {
+        wisuda: 'Happy Graduation! Selamat atas gelar barunya, semoga ilmunya berkah dan sukses selalu di langkah berikutnya.',
+        ultah: 'Selamat Ulang Tahun! Semoga panjang umur, sehat selalu, dan segala impian baikmu tercapai di tahun ini.',
+        anniv: 'Happy Anniversary! Terima kasih telah menjadi bagian terindah dalam setiap momen hidupku.'
+      };
+      document.getElementById('custCard').value = templates[type] || '';
+    }
+
+    function addToCartFromModal(e) {
+      e.preventDefault();
+      if (!currentCustProduct) return;
+      const flower = document.getElementById('custFlower').value;
+      const wrapColor = document.getElementById('custWrap').value;
+      const [addonPriceStr, addonLabel] = document.getElementById('custAddon').value.split('|');
+      const addonPrice = parseInt(addonPriceStr || '0', 10);
+      const cardMessage = document.getElementById('custCard').value.trim() || '(Tanpa pesan khusus)';
+      const qty = parseInt(document.getElementById('custQty').value || '1', 10);
+
+      cart.push({
+        cartItemId: Date.now() + Math.random(),
+        productId: currentCustProduct.id,
+        name: `${currentCustProduct.name} (${currentCustProduct.subtitle})`,
+        flower,
+        wrapColor,
+        addon: addonLabel,
+        addonPrice,
+        cardMessage,
+        qty,
+        unitPrice: currentCustProduct.price + addonPrice
+      });
+
+      closeCustomizer();
+      renderCart();
+      toggleCart(true);
+      showToast('Buket ditambahkan ke keranjang!');
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        renderCart();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function removeCartItem(idx) {
+      cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById('cartBadge').textContent = totalQty;
+
+      const container = document.getElementById('cartItemsContainer');
+      const form = document.getElementById('checkoutForm');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 bg-cream/60 rounded-2xl border border-dashed border-rose-primary/30">
+            <p class="font-editorial text-2xl text-rose-deep font-bold">Keranjang Masih Kosong</p>
+            <p class="text-xs text-stone-500 mt-1">Pilih varian buket favoritmu dari katalog untuk mulai memesan.</p>
+            <button onclick="toggleCart(false)" class="mt-4 bg-rose-deep text-white px-5 py-2 rounded-full text-xs font-semibold">Lihat Katalog</button>
+          </div>
+        `;
+        form.classList.add('hidden');
+        return;
+      }
+
+      form.classList.remove('hidden');
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="bg-cream/80 p-4 rounded-2xl border border-rose-primary/15 flex justify-between gap-3">
+          <div class="space-y-1 text-xs">
+            <p class="font-bold text-sm text-rose-deep">${item.name} <span class="text-rose-dark">×${item.qty}</span></p>
+            <p class="text-stone-600">🌸 Bunga: <strong>${item.flower}</strong></p>
+            <p class="text-stone-600">🎀 Wrap: ${item.wrapColor}</p>
+            <p class="text-stone-600">✨ Add-on: ${item.addon}</p>
+            <p class="text-stone-500 italic">"${item.cardMessage}"</p>
+            <p class="font-bold text-rose-deep text-sm pt-1">${formatRupiah(item.unitPrice * item.qty)}</p>
+          </div>
+          <button onclick="removeCartItem(${idx})" class="text-stone-400 hover:text-red-600 text-xs font-bold h-fit px-2 py-1">Hapus</button>
+        </div>
+      `).join('');
+
+      const [shipCostStr] = document.getElementById('chkDelivery').value.split('|');
+      const shippingCost = parseInt(shipCostStr || '0', 10);
+      const addrWrap = document.getElementById('addressWrapper');
+      const addrInput = document.getElementById('chkAddress');
+      if (shippingCost > 0) {
+        addrWrap.classList.remove('hidden');
+        addrInput.required = true;
+      } else {
+        addrWrap.classList.add('hidden');
+        addrInput.required = false;
+      }
+
+      const subtotal = cart.reduce((acc, item) => acc + (item.unitPrice * item.qty), 0);
+      const total = subtotal + shippingCost;
+      const payType = document.getElementById('chkPayType').value;
+      const payNow = payType.includes('50%') ? Math.ceil(total * 0.5) : total;
+
+      document.getElementById('summarySubtotal').textContent = formatRupiah(subtotal);
+      document.getElementById('summaryShipping').textContent = shippingCost === 0 ? 'Gratis' : formatRupiah(shippingCost);
+      document.getElementById('summaryTotal').textContent = formatRupiah(total);
+      document.getElementById('summaryPayLabel').textContent = payType;
+      document.getElementById('summaryPayNow').textContent = formatRupiah(payNow);
+    }
+
+    function submitCustomerOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) return;
+
+      const [shipCostStr, deliveryMethod] = document.getElementById('chkDelivery').value.split('|');
+      const shippingCost = parseInt(shipCostStr || '0', 10);
+      const subtotal = cart.reduce((acc, item) => acc + (item.unitPrice * item.qty), 0);
+      const total = subtotal + shippingCost;
+      const payType = document.getElementById('chkPayType').value;
+      const payNow = payType.includes('50%') ? Math.ceil(total * 0.5) : total;
+
+      const orderId = 'BLM-' + new Date().getFullYear().toString().slice(-2) +
+                      String(new Date().getMonth() + 1).padStart(2, '0') + '-' +
+                      Math.floor(1000 + Math.random() * 9000);
+
+      const newOrder = {
+        id: orderId,
+        createdAt: new Date().toISOString(),
+        customerName: document.getElementById('chkName').value.trim(),
+        customerPhone: document.getElementById('chkPhone').value.trim(),
+        deliveryMethod,
+        shippingCost,
+        address: shippingCost > 0
+          ? document.getElementById('chkAddress').value.trim()
+          : 'Pengambilan langsung di Kios BLUMORA (Area Kampus UIN & UM Metro)',
+        scheduleDate: document.getElementById('chkDate').value,
+        scheduleTime: document.getElementById('chkTime').value,
+        paymentMethod: document.getElementById('chkPayMethod').value,
+        paymentType: payType,
+        paymentStatus: 'Menunggu Verifikasi Bayar',
+        orderStatus: 'Menunggu Konfirmasi',
+        subtotal,
+        total,
+        items: JSON.parse(JSON.stringify(cart))
+      };
+
+      const allOrders = getOrders();
+      allOrders.unshift(newOrder);
+      saveOrders(allOrders, 'NEW_ORDER', newOrder);
+      saveMyOrderId(newOrder.id);
+
+      cart = [];
+      renderCart();
+      toggleCart(false);
+      showReceiptModal(newOrder, payNow);
+    }
+
+    function showReceiptModal(order, payNow) {
+      const syncCode = encodeOrderSyncCode(order);
+      const itemsText = order.items.map((it, i) =>
+        `${i+1}. ${it.name} (x${it.qty}) - ${it.flower}, Wrap: ${it.wrapColor}, Add-on: ${it.addon}, Ucapan: "${it.cardMessage}"`
+      ).join('%0A');
+
+      const waMsg = `Halo Admin *BLUMORA Bouquet*! Saya baru saja memesan melalui Web Katalog:%0A%0A` +
+        `*Kode Pesanan:* ${order.id}%0A` +
+        `*Nama:* ${order.customerName}%0A` +
+        `*Jadwal:* ${order.scheduleDate} pukul ${order.scheduleTime} WIB%0A` +
+        `*Metode:* ${order.deliveryMethod}%0A` +
+        `*Detail Buket:*%0A${itemsText}%0A%0A` +
+        `*Total Tagihan:* ${formatRupiah(order.total)}%0A` +
+        `*Skema Bayar:* ${order.paymentType} (${formatRupiah(payNow)} via ${order.paymentMethod})%0A%0A` +
+        `Kode Sinkronisasi Admin:%0A${syncCode}`;
+
+      const waUrl = `https://wa.me/6285783880414?text=${waMsg}`;
+
+      document.getElementById('receiptBody').innerHTML = `
+        <div class="bg-cream p-4 rounded-2xl border border-rose-primary/20 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-xs text-stone-500">Kode Pesanan</span>
+            <span class="font-mono font-bold text-rose-deep text-base">${order.id}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-xs text-stone-500">Pemesan</span>
+            <span class="font-semibold text-stone-800">${order.customerName}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-xs text-stone-500">Jadwal Ambil/Kirim</span>
+            <span class="font-semibold text-stone-800">${order.scheduleDate} • ${order.scheduleTime}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-xs text-stone-500">Total Tagihan</span>
+            <span class="font-bold text-rose-deep">${formatRupiah(order.total)}</span>
+          </div>
+          <div class="flex justify-between pt-2 border-t border-rose-primary/15">
+            <span class="text-xs font-bold text-sage-primary">Transfer Sekarang (${order.paymentType})</span>
+            <span class="font-bold text-sage-primary">${formatRupiah(payNow)}</span>
+          </div>
+        </div>
+
+        <div class="bg-stone-50 p-3 rounded-xl border border-stone-200 text-xs text-stone-600">
+          <p class="font-bold text-stone-800 mb-1">Instruksi Pembayaran (${order.paymentMethod}):</p>
+          <p>Silakan transfer ke Rekening <strong>BSI 7264891023 a.n. BLUMORA Bouquet (Muhammad Ilyas)</strong> atau kirim bukti pembayaran via WhatsApp Admin agar buket segera dirangkai.</p>
+        </div>
+
+        <div class="space-y-2.5 pt-1">
+          <a href="${waUrl}" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition">
+            <span>💬 Kirim Bukti & Konfirmasi ke WhatsApp</span>
+          </a>
+          <button onclick="document.getElementById('receiptModal').classList.add('hidden'); openTrackModal();" class="w-full bg-rose-soft hover:bg-rose-primary/30 text-rose-deep py-3 rounded-2xl font-bold text-sm transition">
+            Pantau Status Pesanan Saya
+          </button>
+          <button onclick="document.getElementById('receiptModal').classList.add('hidden')" class="w-full text-stone-500 hover:text-stone-700 py-1.5 text-xs font-medium">
+            Tutup & Kembali ke Katalog
+          </button>
+        </div>
+      `;
+
+      document.getElementById('receiptModal').classList.remove('hidden');
+    }
+
+    function openTrackModal() {
+      renderTrackedOrders();
+      document.getElementById('trackModal').classList.remove('hidden');
+    }
+
+    function closeTrackModal() {
+      document.getElementById('trackModal').classList.add('hidden');
+    }
+
+    function getStatusBadgeClass(status) {
+      if (status.includes('Selesai')) return 'bg-emerald-100 text-emerald-800';
+      if (status.includes('Siap')) return 'bg-blue-100 text-blue-800';
+      if (status.includes('Dirangkai')) return 'bg-amber-100 text-amber-800';
+      if (status.includes('Batal')) return 'bg-red-100 text-red-800';
+      return 'bg-rose-soft text-rose-deep';
+    }
+
+    function renderTrackedOrders() {
+      const allOrders = getOrders();
+      const myIds = getMyOrderIds();
+      const query = (document.getElementById('trackSearchInput').value || '').trim().toLowerCase();
+
+      let displayOrders = [];
+      if (query) {
+        displayOrders = allOrders.filter(o =>
+          o.id.toLowerCase().includes(query) ||
+          o.customerPhone.toLowerCase().includes(query) ||
+          o.customerName.toLowerCase().includes(query)
+        );
+      } else {
+        displayOrders = allOrders.filter(o => myIds.includes(o.id));
+        if (displayOrders.length === 0) {
+          displayOrders = allOrders.slice(0, 2);
+        }
+      }
+
+      const container = document.getElementById('trackedOrdersList');
+      if (displayOrders.length === 0) {
+        container.innerHTML = `<p class="text-center text-sm text-stone-500 py-8">Tidak ditemukan pesanan dengan kata kunci tersebut.</p>`;
+        return;
+      }
+
+      const steps = ['Menunggu Konfirmasi', 'Sedang Dirangkai', 'Siap Diambil / Dikirim', 'Selesai'];
+
+      container.innerHTML = displayOrders.map(o => {
+        const currentStepIdx = steps.findIndex(s => o.orderStatus.includes(s.split(' ')[0]));
+        return `
+          <div class="bg-cream/80 p-5 rounded-2xl border border-rose-primary/20 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="font-mono font-bold text-rose-deep text-sm">${o.id}</span>
+                <span class="text-xs text-stone-500 ml-2">${o.customerName}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${getStatusBadgeClass(o.orderStatus)}">${o.orderStatus}</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white border border-stone-200 text-stone-700">${o.paymentStatus}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5 pt-1">
+              ${steps.map((st, idx) => `
+                <div class="text-center">
+                  <div class="h-1.5 rounded-full ${idx <= currentStepIdx ? 'bg-rose-deep' : 'bg-stone-200'}"></div>
+                  <span class="text-[10px] block mt-1 ${idx <= currentStepIdx ? 'font-bold text-rose-deep' : 'text-stone-400'}">${st}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="text-xs text-stone-600 space-y-1 pt-2 border-t border-rose-primary/10">
+              ${o.items.map(it => `<p>• <strong>${it.name}</strong> (×${it.qty}) — ${it.flower}, Wrap ${it.wrapColor}</p>`).join('')}
+              <p class="pt-1 text-stone-500">📅 Jadwal: <strong>${o.scheduleDate} (${o.scheduleTime} WIB)</strong> • ${o.deliveryMethod}</p>
+              <p class="font-bold text-rose-deep pt-1">Total: ${formatRupiah(o.total)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    if (syncChannel) {
+      syncChannel.onmessage = (event) => {
+        if (event.data && (event.data.type === 'ORDERS_UPDATED' || event.data.type === 'CATALOG_UPDATED')) {
+          renderCatalog();
+          updateMyOrderBadge();
+          if (!document.getElementById('trackModal').classList.contains('hidden')) {
+            renderTrackedOrders();
+          }
+          showToast('Status katalog / pesanan diperbarui oleh Admin!');
+        }
+      };
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEYS.ORDERS || e.key === STORAGE_KEYS.CATALOG) {
+        renderCatalog();
+        updateMyOrderBadge();
+        if (!document.getElementById('trackModal').classList.contains('hidden')) {
+          renderTrackedOrders();
+        }
+      }
+    });
+
+    setInterval(async () => {
+      await pullFromFirebaseIfConfigured();
+      renderCatalog();
+      updateMyOrderBadge();
+      if (!document.getElementById('trackModal').classList.contains('hidden')) {
+        renderTrackedOrders();
+      }
+    }, 2500);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('navLogo').innerHTML = getBlumoraLogoSVG(44);
+      document.getElementById('heroLogoBig').innerHTML = getBlumoraLogoSVG(110);
+      document.getElementById('footerLogo').innerHTML = getBlumoraLogoSVG(42);
+
+      const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+      document.getElementById('chkDate').value = tomorrow;
+
+      renderCatalog();
+      updateMyOrderBadge();
+    });
+  </script>
+</body>
+</html>

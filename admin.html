@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portal Admin BLUMORA Bouquet untuk mengelola pesanan, katalog, stok, dan laporan keuangan." />
+  <meta name="theme-color" content="#5C2E3E" />
+  <title>Portal Admin — BLUMORA Bouquet Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FAF6F0',
+            beige: '#F3ECE1',
+            rose: {
+              soft: '#F4DCE2',
+              primary: '#C28599',
+              dark: '#9E5C72',
+              deep: '#5C2E3E'
+            },
+            sage: {
+              light: '#EBF1EC',
+              primary: '#5E7A66'
+            },
+            gold: '#C8A26B'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F7F4F0;
+      color: #262022;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      #printTicketArea { display: block !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ADMIN LOGIN SCREEN -->
+  <div id="loginOverlay" class="fixed inset-0 z-50 bg-cream flex items-center justify-center p-4">
+    <div class="bg-white max-w-md w-full rounded-3xl p-8 shadow-xl border border-rose-primary/25 text-center space-y-6">
+      <div id="loginLogo" class="flex justify-center"></div>
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-rose-dark">Back-Office Florist</span>
+        <h1 class="font-editorial text-3xl font-bold text-rose-deep mt-1">Portal Admin BLUMORA</h1>
+        <p class="text-xs text-stone-500 mt-1">Terintegrasi langsung dengan Web Katalog Pelanggan (index.html)</p>
+      </div>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4 text-left">
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1.5">Masukkan PIN Pengelola (Default: 2026)</label>
+          <input id="adminPinInput" type="password" value="2026" required placeholder="••••" class="w-full text-center tracking-[0.4em] font-bold text-lg rounded-2xl border border-stone-300 px-4 py-3 focus:outline-none focus:border-rose-primary" />
+        </div>
+        <button type="submit" class="w-full bg-rose-deep hover:bg-rose-dark text-white py-3.5 rounded-2xl font-bold text-sm shadow-md transition">
+          Masuk ke Dashboard Admin →
+        </button>
+      </form>
+
+      <div class="pt-2 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500">
+        <span>Tim: Ilyas, Daffa, Irana</span>
+        <a href="index.html" target="_blank" class="text-rose-deep font-semibold hover:underline">Buka Web Pelanggan ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ADMIN DASHBOARD -->
+  <div id="adminApp" class="hidden flex-1 flex flex-col lg:flex-row no-print">
+
+    <!-- Sidebar -->
+    <aside class="w-full lg:w-72 bg-rose-deep text-cream flex flex-col shrink-0">
+      <div class="p-6 border-b border-white/10 flex items-center justify-between lg:justify-start gap-3">
+        <div class="flex items-center gap-3">
+          <div id="sidebarLogo"></div>
+          <div>
+            <span class="font-editorial text-2xl font-bold text-white block leading-none">BLUMORA</span>
+            <span class="text-[10px] uppercase tracking-[0.22em] text-rose-soft font-semibold">Admin Panel</span>
+          </div>
+        </div>
+        <button onclick="adminLogout()" class="lg:hidden text-xs bg-white/15 px-3 py-1.5 rounded-lg">Keluar</button>
+      </div>
+
+      <nav class="p-4 flex lg:flex-col gap-2 overflow-x-auto">
+        <button onclick="switchTab('orders')" data-tab="orders" class="tab-btn active flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold bg-white text-rose-deep transition whitespace-nowrap">
+          <span>📦</span>
+          <span>Pesanan Masuk</span>
+          <span id="sidebarPendingBadge" class="ml-auto bg-rose-soft text-rose-deep text-xs px-2 py-0.5 rounded-full font-bold">0</span>
+        </button>
+
+        <button onclick="switchTab('finance')" data-tab="finance" class="tab-btn flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-cream/85 hover:bg-white/10 transition whitespace-nowrap">
+          <span>📊</span>
+          <span>Keuangan & HPP</span>
+        </button>
+
+        <button onclick="switchTab('catalog')" data-tab="catalog" class="tab-btn flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-cream/85 hover:bg-white/10 transition whitespace-nowrap">
+          <span>🌸</span>
+          <span>Katalog & Stok</span>
+        </button>
+
+        <button onclick="switchTab('sync')" data-tab="sync" class="tab-btn flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold text-cream/85 hover:bg-white/10 transition whitespace-nowrap">
+          <span>🔄</span>
+          <span>Integrasi & Impor WA</span>
+        </button>
+      </nav>
+
+      <div class="mt-auto p-5 border-t border-white/10 hidden lg:block space-y-3">
+        <div class="bg-white/10 p-3.5 rounded-2xl text-xs space-y-1">
+          <p class="font-bold text-white flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>Sinkronisasi Aktif</span>
+          </p>
+          <p class="text-cream/75 text-[11px]">Pesanan dari <code>index.html</code> otomatis tampil di sini.</p>
+        </div>
+
+        <a href="index.html" target="_blank" class="w-full bg-gold hover:opacity-95 text-rose-deep py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+          <span>🛍️ Buka Web Pelanggan</span>
+          <span>↗</span>
+        </a>
+
+        <button onclick="adminLogout()" class="w-full text-center text-xs text-cream/70 hover:text-white py-1">
+          Keluar dari Admin
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+      <!-- Top Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-5 rounded-3xl border border-stone-200/80 shadow-sm">
+        <div>
+          <h2 id="pageTitle" class="font-editorial text-2xl sm:text-3xl font-bold text-rose-deep">Manajemen Pesanan Masuk</h2>
+          <p class="text-xs text-stone-500 mt-0.5">BLUMORA Bouquet • Kota Metro, Lampung (Kapasitas Target: 750 Buket/Bulan)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="openImportCodeModal()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-4 py-2 rounded-xl text-xs font-bold transition">
+            + Impor Kode WA
+          </button>
+          <button onclick="exportOrdersCSV()" class="bg-beige hover:bg-rose-soft text-rose-deep px-4 py-2 rounded-xl text-xs font-bold transition">
+            ⬇ Export CSV Akuntansi
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-3xl border border-stone-200/80">
+          <span class="text-xs font-semibold text-stone-500">Total Pesanan</span>
+          <p id="kpiTotalOrders" class="font-editorial text-3xl font-bold text-rose-deep mt-1">0</p>
+          <span class="text-[11px] text-sage-primary font-medium">Semua transaksi masuk</span>
+        </div>
+        <div class="bg-white p-5 rounded-3xl border border-stone-200/80">
+          <span class="text-xs font-semibold text-stone-500">Perlu Diproses</span>
+          <p id="kpiPendingOrders" class="font-editorial text-3xl font-bold text-amber-600 mt-1">0</p>
+          <span class="text-[11px] text-stone-500">Konfirmasi & Perangkaian</span>
+        </div>
+        <div class="bg-white p-5 rounded-3xl border border-stone-200/80">
+          <span class="text-xs font-semibold text-stone-500">Omzet Penjualan</span>
+          <p id="kpiRevenue" class="font-editorial text-2xl sm:text-3xl font-bold text-rose-deep mt-1">Rp 0</p>
+          <span class="text-[11px] text-sage-primary font-medium">Bruto pesanan aktif</span>
+        </div>
+        <div class="bg-white p-5 rounded-3xl border border-stone-200/80">
+          <span class="text-xs font-semibold text-stone-500">Estimasi Laba Bersih</span>
+          <p id="kpiProfit" class="font-editorial text-2xl sm:text-3xl font-bold text-sage-primary mt-1">Rp 0</p>
+          <span class="text-[11px] text-stone-500">Setelah HPP & PPh 0,5%</span>
+        </div>
+      </div>
+
+      <!-- TAB 1: PESANAN MASUK -->
+      <section id="tab-orders" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setOrderFilter('ALL')" data-filter="ALL" class="ord-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-deep text-white">Semua</button>
+            <button onclick="setOrderFilter('Menunggu Konfirmasi')" data-filter="Menunggu Konfirmasi" class="ord-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-stone-200">Menunggu Konfirmasi</button>
+            <button onclick="setOrderFilter('Sedang Dirangkai')" data-filter="Sedang Dirangkai" class="ord-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-stone-200">Sedang Dirangkai</button>
+            <button onclick="setOrderFilter('Siap Diambil / Dikirim')" data-filter="Siap Diambil / Dikirim" class="ord-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-stone-200">Siap Diambil / Dikirim</button>
+            <button onclick="setOrderFilter('Selesai')" data-filter="Selesai" class="ord-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-stone-600 border border-stone-200">Selesai</button>
+          </div>
+          <input id="adminOrderSearch" type="text" oninput="renderAdminOrders()" placeholder="Cari nama pelanggan / kode..." class="rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-xs w-full sm:w-64 focus:outline-none focus:border-rose-primary" />
+        </div>
+
+        <div id="adminOrdersContainer" class="space-y-4"></div>
+      </section>
+
+      <!-- TAB 2: LAPORAN KEUANGAN & HPP -->
+      <section id="tab-finance" class="hidden space-y-6">
+        <div class="bg-white p-6 rounded-3xl border border-stone-200/80 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-editorial text-2xl font-bold text-rose-deep">Rekapitulasi Keuangan & HPP Per Varian</h3>
+              <p class="text-xs text-stone-500">Mengacu pada struktur HPP & Margin Proposal BLUMORA Bouquet (Tabel 4.6 & PPh Final UMKM 0,5%)</p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="bg-cream text-rose-deep border-b border-rose-primary/20">
+                  <th class="p-3 font-bold">Varian Buket</th>
+                  <th class="p-3 font-bold">Harga Jual</th>
+                  <th class="p-3 font-bold">HPP / Unit</th>
+                  <th class="p-3 font-bold">Terjual (Unit)</th>
+                  <th class="p-3 font-bold">Total Pendapatan</th>
+                  <th class="p-3 font-bold">Total HPP</th>
+                  <th class="p-3 font-bold">Laba Kotor</th>
+                </tr>
+              </thead>
+              <tbody id="financeTableBody" class="divide-y divide-stone-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: KELOLA KATALOG & STOK -->
+      <section id="tab-catalog" class="hidden space-y-4">
+        <div class="bg-white p-6 rounded-3xl border border-stone-200/80">
+          <div class="mb-5">
+            <h3 class="font-editorial text-2xl font-bold text-rose-deep">Kontrol Ketersediaan Katalog Pelanggan</h3>
+            <p class="text-xs text-stone-500">Perubahan status tersedia di bawah ini langsung memengaruhi tampilan di <strong>index.html</strong>.</p>
+          </div>
+          <div id="adminCatalogList" class="grid md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: INTEGRASI & SINKRONISASI -->
+      <section id="tab-sync" class="hidden space-y-6">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-3xl border border-stone-200/80 space-y-4">
+            <h3 class="font-editorial text-2xl font-bold text-rose-deep">1. Sinkronisasi Lokal Otomatis (Aktif)</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Kedua file (<code>index.html</code> dan <code>admin.html</code>) terhubung menggunakan <strong>Shared LocalStorage, BroadcastChannel API & Window Backup</strong>. Selama dibuka di browser yang sama, pesanan baru di <code>index.html</code> otomatis muncul di <code>admin.html</code> tanpa perlu refresh.
+            </p>
+            <div class="flex gap-2 pt-2">
+              <button onclick="resetDemoData()" class="bg-stone-100 hover:bg-stone-200 text-stone-700 px-4 py-2 rounded-xl text-xs font-bold">Reset Data Demo Awal</button>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 rounded-3xl border border-stone-200/80 space-y-4">
+            <h3 class="font-editorial text-2xl font-bold text-rose-deep">2. Sinkronisasi Cloud Online (Opsional)</h3>
+            <p class="text-xs text-stone-600 leading-relaxed">
+              Ingin pelanggan memesan dari HP mereka dan pesanan masuk ke Laptop Admin secara online? Tempel URL <strong>Firebase Realtime Database</strong> gratis Anda di bawah ini:
+            </p>
+            <input id="firebaseUrlInput" type="url" placeholder="https://blumora-project-default-rtdb.firebaseio.com" class="w-full rounded-xl border border-stone-300 px-3.5 py-2 text-xs focus:outline-none focus:border-rose-primary" />
+            <div class="flex gap-2">
+              <button onclick="saveFirebaseConfig()" class="bg-rose-deep text-white px-4 py-2 rounded-xl text-xs font-bold">Simpan & Hubungkan Cloud</button>
+              <button onclick="clearFirebaseConfig()" class="bg-stone-100 text-stone-600 px-3 py-2 rounded-xl text-xs font-semibold">Putuskan</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: IMPORT ORDER CODE FROM WHATSAPP -->
+  <div id="importCodeModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-editorial text-2xl font-bold text-rose-deep">Impor Pesanan dari WhatsApp</h3>
+        <button onclick="document.getElementById('importCodeModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-stone-100 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-stone-600">
+        Jika pelanggan memesan dari perangkat berbeda dan mengirim pesan WhatsApp, tempel seluruh pesan atau kode <code>BLUMORA-SYNC:...</code> di bawah ini:
+      </p>
+      <textarea id="importCodeTextarea" rows="4" placeholder="Tempel pesan WhatsApp atau BLUMORA-SYNC:... di sini" class="w-full rounded-2xl border border-stone-300 p-3 text-xs font-mono focus:outline-none focus:border-rose-primary"></textarea>
+      <button onclick="processImportSyncCode()" class="w-full bg-rose-deep hover:bg-rose-dark text-white py-3 rounded-2xl text-sm font-bold">
+        Tambahkan ke Daftar Pesanan Masuk
+      </button>
+    </div>
+  </div>
+
+  <!-- Printable Ticket Area -->
+  <div id="printTicketArea" class="hidden p-8 max-w-md mx-auto bg-white text-black font-sans"></div>
+
+  <!-- New Order Notification Banner -->
+  <div id="adminAlertToast" class="fixed bottom-5 right-5 z-50 hidden bg-emerald-700 text-white px-5 py-3.5 rounded-2xl shadow-2xl text-sm font-semibold flex items-center gap-3">
+    <span class="text-xl">🔔</span>
+    <span id="adminAlertMsg">Pesanan baru masuk!</span>
+  </div>
+
+  <script>
+    
+// ==========================================
+// BLUMORA BOUQUET - SHARED INTEGRATION ENGINE
+// ==========================================
+const STORAGE_KEYS = {
+  ORDERS: 'blumora_orders_v1',
+  CATALOG: 'blumora_catalog_v1',
+  FIREBASE_URL: 'blumora_firebase_url_v1',
+  ADMIN_AUTH: 'blumora_admin_auth_v1'
+};
+
+const DEFAULT_CATALOG = [
+  {
+    id: 'petite',
+    name: 'Blumora Petite',
+    subtitle: 'Mini Bouquet',
+    segment: 'Pelajar & Budget-Friendly',
+    category: 'hemat',
+    price: 35000,
+    hpp: 25000,
+    targetMonthly: 220,
+    available: true,
+    badge: 'Terlaris Pelajar',
+    stemInfo: '2 Tangkai Artifisial',
+    description: 'Buket mini 2 tangkai bunga artifisial satin/flanel pilihan dengan daun filler & wrapping estetik untuk hadiah spontan yang berkesan.',
+    flowers: ['Mawar Satin Pastel', 'Tulip Flanel Lembut', 'Daisy Artifisial', 'Mix Satin & Baby Breath'],
+    includedExtras: 'Gratis Kartu Ucapan & Stiker Brand',
+    colorTheme: '#F4DCE2',
+    accentColor: '#C28599'
+  },
+  {
+    id: 'sweet',
+    name: 'Blumora Sweet',
+    subtitle: 'Daily Bouquet',
+    segment: 'Mahasiswa & Hadiah Harian',
+    category: 'hemat',
+    price: 65000,
+    hpp: 45000,
+    targetMonthly: 190,
+    available: true,
+    badge: 'Favorit Kampus',
+    stemInfo: '5 Tangkai Segar / Kering',
+    description: 'Buket 5 tangkai bunga segar (mawar/gerbera) atau bunga kering estetik dipadukan dengan baby\'s breath segar & pita satin lembut.',
+    flowers: ['Mawar Segar (Fresh)', 'Gerbera / Aster Segar', 'Bunga Kering (Dried Flower)', 'Mix Mawar & Gerbera'],
+    includedExtras: 'Baby\'s Breath + Pita Satin + Kartu Ucapan',
+    colorTheme: '#E8EFEA',
+    accentColor: '#5E7A66'
+  },
+  {
+    id: 'joy',
+    name: 'Blumora Joy',
+    subtitle: 'Graduation Bouquet',
+    segment: 'Wisuda & Perayaan Momen',
+    category: 'wisuda',
+    price: 115000,
+    hpp: 80000,
+    targetMonthly: 160,
+    available: true,
+    badge: 'Spesial Wisuda',
+    stemInfo: '8 Tangkai Segar + Bonus',
+    description: 'Buket 8 tangkai mawar atau gerbera segar pilihan lengkap dengan boneka wisuda mini atau cokelat topper & balutan cellophane premium.',
+    flowers: ['Mawar Merah & Putih Segar', 'Gerbera Cerah Segar', 'Mawar Pink Soft Segar', 'Mix Mawar & Aster'],
+    includedExtras: 'Termasuk Boneka Wisuda Mini / Cokelat + Cellophane Premium',
+    colorTheme: '#F6E8D7',
+    accentColor: '#B8844C'
+  },
+  {
+    id: 'luxe',
+    name: 'Blumora Luxe',
+    subtitle: 'Signature Bouquet',
+    segment: 'Pasangan & Pekerja Muda',
+    category: 'eksklusif',
+    price: 185000,
+    hpp: 130000,
+    targetMonthly: 120,
+    available: true,
+    badge: 'Signature',
+    stemInfo: '15 Tangkai Mawar & Lily',
+    description: 'Rangkaian mewah 15 tangkai mawar & lily segar atau flower box elegan dengan pita ganda eksklusif untuk perayaan anniversary.',
+    flowers: ['Mawar & Lily Putih Segar', 'Full Mawar Merah Premium', 'Flower Box Mawar & Lily', 'Mawar Peach & Lily'],
+    includedExtras: 'Pita Ganda Eksklusif + Paper Bag Premium + Kartu Ucapan',
+    colorTheme: '#EFE3EC',
+    accentColor: '#8E5272'
+  },
+  {
+    id: 'royal',
+    name: 'Blumora Royal',
+    subtitle: 'Bridal & Custom',
+    segment: 'Pengantin & Acara Khusus',
+    category: 'eksklusif',
+    price: 300000,
+    hpp: 210000,
+    targetMonthly: 60,
+    available: true,
+    badge: 'Eksklusif VIP',
+    stemInfo: '25 Tangkai Pilihan VIP',
+    description: 'Rangkaian istimewa 25 tangkai mawar & lily segar kualitas terbaik dengan desain custom eksklusif dan box premium untuk pernikahan & acara khusus.',
+    flowers: ['Bridal White Rose & Lily', 'Royal Red Rose & Casablanca', 'Custom Tema Warna Pilihan', 'Pastel Romantic Bouquet'],
+    includedExtras: 'Box Eksklusif VIP + Desain Custom + Prioritas Pengiriman',
+    colorTheme: '#F5E1E4',
+    accentColor: '#7D3549'
+  }
+];
+
+const INITIAL_DEMO_ORDERS = [
+  {
+    id: 'BLM-2612-1041',
+    createdAt: new Date(Date.now() - 1000 * 60 * 145).toISOString(),
+    customerName: 'Nabila Putri',
+    customerPhone: '085768123490',
+    deliveryMethod: 'Ambil di Kios Kota Metro',
+    shippingCost: 0,
+    address: 'Pengambilan langsung di Kios BLUMORA (Dekat Kampus UIN Metro)',
+    scheduleDate: '2026-12-15',
+    scheduleTime: '10:00',
+    paymentMethod: 'QRIS / Transfer BSI',
+    paymentType: 'Lunas 100%',
+    paymentStatus: 'Lunas 100%',
+    orderStatus: 'Sedang Dirangkai',
+    subtotal: 115000,
+    total: 115000,
+    items: [
+      {
+        productId: 'joy',
+        name: 'Blumora Joy (Graduation Bouquet)',
+        flower: 'Mawar Pink Soft Segar',
+        wrapColor: 'Dusty Rose & Cream (Signature)',
+        addon: 'Boneka Wisuda Mini (Termasuk)',
+        addonPrice: 0,
+        cardMessage: 'Selamat Sidang Skripsi & Wisuda ya Kak! Sukses selalu ke depannya.',
+        qty: 1,
+        unitPrice: 115000
+      }
+    ]
+  },
+  {
+    id: 'BLM-2612-1042',
+    createdAt: new Date(Date.now() - 1000 * 60 * 42).toISOString(),
+    customerName: 'Rizky Pratama',
+    customerPhone: '082177459812',
+    deliveryMethod: 'Kurir Lokal Kota Metro',
+    shippingCost: 10000,
+    address: 'Jl. Ki Hajar Dewantara No. 45, Iringmulyo, Metro Timur',
+    scheduleDate: '2026-12-15',
+    scheduleTime: '15:30',
+    paymentMethod: 'DANA / E-Wallet',
+    paymentType: 'DP 50% Pre-Order',
+    paymentStatus: 'DP 50% Lunas',
+    orderStatus: 'Menunggu Konfirmasi',
+    subtotal: 185000,
+    total: 195000,
+    items: [
+      {
+        productId: 'luxe',
+        name: 'Blumora Luxe (Signature Bouquet)',
+        flower: 'Mawar & Lily Putih Segar',
+        wrapColor: 'Midnight Black & Gold',
+        addon: 'Cokelat Topper Spesial (+Rp 12.000)',
+        addonPrice: 12000,
+        cardMessage: 'Happy 2nd Anniversary sayang, terima kasih sudah selalu ada.',
+        qty: 1,
+        unitPrice: 197000
+      }
+    ]
+  }
+];
+
+const syncChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('blumora_bouquet_sync') : null;
+
+function formatRupiah(num) {
+  return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+}
+
+function formatDateTime(isoString) {
+  try {
+    const d = new Date(isoString);
+    return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) + ' • ' +
+           d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  } catch (e) {
+    return isoString;
+  }
+}
+
+function readWindowBackup() {
+  try {
+    if (window.name && window.name.startsWith('BLUMORA_STATE:')) {
+      return JSON.parse(window.name.slice('BLUMORA_STATE:'.length));
+    }
+  } catch (e) {}
+  return null;
+}
+
+function writeWindowBackup(orders, catalog) {
+  try {
+    window.name = 'BLUMORA_STATE:' + JSON.stringify({
+      orders: orders || getOrders(),
+      catalog: catalog || getCatalog()
+    });
+  } catch (e) {}
+}
+
+function getCatalog() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.CATALOG);
+    if (raw) return JSON.parse(raw);
+    const backup = readWindowBackup();
+    if (backup && Array.isArray(backup.catalog)) return backup.catalog;
+    localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(DEFAULT_CATALOG));
+    return JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+  } catch (e) {
+    const backup = readWindowBackup();
+    if (backup && Array.isArray(backup.catalog)) return backup.catalog;
+    return JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+  }
+}
+
+function saveCatalog(catalog) {
+  try {
+    localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(catalog));
+  } catch (e) {}
+  writeWindowBackup(null, catalog);
+  notifySync('CATALOG_UPDATED', catalog);
+}
+
+function getOrders() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.ORDERS);
+    if (raw) return JSON.parse(raw);
+    const backup = readWindowBackup();
+    if (backup && Array.isArray(backup.orders)) return backup.orders;
+    localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(INITIAL_DEMO_ORDERS));
+    return JSON.parse(JSON.stringify(INITIAL_DEMO_ORDERS));
+  } catch (e) {
+    const backup = readWindowBackup();
+    if (backup && Array.isArray(backup.orders)) return backup.orders;
+    return JSON.parse(JSON.stringify(INITIAL_DEMO_ORDERS));
+  }
+}
+
+function saveOrders(orders, eventType = 'ORDERS_UPDATED', payload = null) {
+  try {
+    localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+  } catch (e) {}
+  writeWindowBackup(orders, null);
+  notifySync(eventType, payload || orders);
+  pushToFirebaseIfConfigured(orders);
+}
+
+function notifySync(type, data) {
+  if (syncChannel) {
+    syncChannel.postMessage({ type, data, timestamp: Date.now() });
+  }
+}
+
+function getFirebaseUrl() {
+  try {
+    return (localStorage.getItem(STORAGE_KEYS.FIREBASE_URL) || '').trim().replace(/\/$/, '');
+  } catch (e) {
+    return '';
+  }
+}
+
+async function pushToFirebaseIfConfigured(orders) {
+  const fbUrl = getFirebaseUrl();
+  if (!fbUrl) return;
+  try {
+    await fetch(`${fbUrl}/blumora_orders.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(orders)
+    });
+  } catch (err) {}
+}
+
+async function pullFromFirebaseIfConfigured() {
+  const fbUrl = getFirebaseUrl();
+  if (!fbUrl) return null;
+  try {
+    const res = await fetch(`${fbUrl}/blumora_orders.json`);
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (Array.isArray(data) && data.length > 0) {
+      const currentRaw = localStorage.getItem(STORAGE_KEYS.ORDERS);
+      const newRaw = JSON.stringify(data);
+      if (currentRaw !== newRaw) {
+        localStorage.setItem(STORAGE_KEYS.ORDERS, newRaw);
+        return data;
+      }
+    }
+  } catch (err) {}
+  return null;
+}
+
+function encodeOrderSyncCode(order) {
+  try {
+    const jsonStr = JSON.stringify(order);
+    const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+    return `BLUMORA-SYNC:${b64}`;
+  } catch (e) {
+    return '';
+  }
+}
+
+function decodeOrderSyncCode(inputText) {
+  try {
+    const match = inputText.match(/BLUMORA-SYNC:([A-Za-z0-9+/=]+)/);
+    if (!match) return null;
+    const jsonStr = decodeURIComponent(escape(atob(match[1])));
+    const obj = JSON.parse(jsonStr);
+    if (obj && obj.id && obj.customerName && Array.isArray(obj.items)) {
+      return obj;
+    }
+    return null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function getBlumoraLogoSVG(size = 44) {
+  return `
+  <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="60" cy="60" r="58" fill="#FAF0E4" stroke="#C28599" stroke-width="2.5"/>
+    <path d="M60 88C60 72 56 58 46 44M60 88C60 70 60 52 60 35M60 88C60 72 64 58 74 44M60 88C54 76 46 66 38 56M60 88C66 76 74 66 82 56" stroke="#A6687C" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="60" cy="33" r="7" fill="#E8B4C4" stroke="#A6687C" stroke-width="1.8"/>
+    <circle cx="45" cy="43" r="6" fill="#F2CED8" stroke="#A6687C" stroke-width="1.8"/>
+    <circle cx="75" cy="43" r="6" fill="#F2CED8" stroke="#A6687C" stroke-width="1.8"/>
+    <circle cx="37" cy="55" r="5" fill="#E8B4C4" stroke="#A6687C" stroke-width="1.6"/>
+    <circle cx="83" cy="55" r="5" fill="#E8B4C4" stroke="#A6687C" stroke-width="1.6"/>
+    <path d="M48 73C54 76 66 76 72 73" stroke="#C28599" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M53 75L47 85M67 75L73 85" stroke="#C28599" stroke-width="2" stroke-linecap="round"/>
+    <path d="M24 38L26 42L30 44L26 46L24 50L22 46L18 44L22 42L24 38Z" fill="#C28599"/>
+    <path d="M96 38L98 42L102 44L98 46L96 50L94 46L90 44L94 42L96 38Z" fill="#C28599"/>
+  </svg>`;
+}
+
+function getBouquetIllustrationSVG(id) {
+  const arts = {
+    petite: `
+      <svg viewBox="0 0 240 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="100" r="76" fill="#FFF8F9" opacity="0.85"/>
+        <path d="M82 88L120 168L158 88C140 96 100 96 82 88Z" fill="#E9C7D1" stroke="#A6687C" stroke-width="2"/>
+        <path d="M92 84L120 154L148 84" fill="#FAF0E4" stroke="#C28599" stroke-width="1.5"/>
+        <circle cx="107" cy="74" r="15" fill="#D98FA6" stroke="#8C4A60" stroke-width="2"/>
+        <path d="M102 74C102 70 112 70 112 74C112 78 104 79 104 74" stroke="#FFF" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="133" cy="74" r="15" fill="#EBB4C4" stroke="#8C4A60" stroke-width="2"/>
+        <path d="M128 74C128 70 138 70 138 74C138 78 130 79 130 74" stroke="#FFF" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M120 82V54M114 62L120 54L126 62" stroke="#5E7A66" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="120" cy="52" r="3" fill="#FFF" stroke="#5E7A66" stroke-width="1.5"/>
+        <path d="M106 128C115 133 125 133 134 128" stroke="#8C4A60" stroke-width="3" stroke-linecap="round"/>
+        <path d="M115 131L107 146M125 131L133 146" stroke="#8C4A60" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`,
+    sweet: `
+      <svg viewBox="0 0 240 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="100" r="78" fill="#F7FBF8" opacity="0.85"/>
+        <path d="M74 86L120 172L166 86C142 96 98 96 74 86Z" fill="#C7D9CC" stroke="#4D6B56" stroke-width="2"/>
+        <path d="M86 82L120 156L154 82" fill="#FAF6F0" stroke="#7A9A83" stroke-width="1.5"/>
+        <circle cx="96" cy="76" r="13" fill="#E295AC" stroke="#8C4A60" stroke-width="1.8"/>
+        <circle cx="120" cy="64" r="15" fill="#C28599" stroke="#8C4A60" stroke-width="2"/>
+        <circle cx="144" cy="76" r="13" fill="#E295AC" stroke="#8C4A60" stroke-width="1.8"/>
+        <circle cx="106" cy="86" r="12" fill="#F4C7D4" stroke="#8C4A60" stroke-width="1.8"/>
+        <circle cx="134" cy="86" r="12" fill="#F4C7D4" stroke="#8C4A60" stroke-width="1.8"/>
+        <circle cx="88" cy="62" r="3" fill="#FFF" stroke="#5E7A66" stroke-width="1.5"/>
+        <circle cx="152" cy="62" r="3" fill="#FFF" stroke="#5E7A66" stroke-width="1.5"/>
+        <circle cx="120" cy="46" r="3.5" fill="#FFF" stroke="#5E7A66" stroke-width="1.5"/>
+        <path d="M104 130C114 135 126 135 136 130" stroke="#4D6B56" stroke-width="3" stroke-linecap="round"/>
+        <path d="M114 133L105 149M126 133L135 149" stroke="#4D6B56" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`,
+    joy: `
+      <svg viewBox="0 0 240 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="100" r="80" fill="#FFFBF5" opacity="0.85"/>
+        <path d="M68 84L120 176L172 84C144 96 96 96 68 84Z" fill="#EBD3B5" stroke="#9C6B38" stroke-width="2"/>
+        <path d="M80 80L120 158L160 80" fill="#FFFDF9" stroke="#C8A26B" stroke-width="1.5"/>
+        <circle cx="92" cy="74" r="13" fill="#D97B93" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="114" cy="62" r="14" fill="#C25975" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="138" cy="66" r="13" fill="#E89CB0" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="102" cy="86" r="12" fill="#F2BAC9" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="126" cy="84" r="12" fill="#D97B93" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="152" cy="82" r="12" fill="#C68B59" stroke="#6E4423" stroke-width="1.8"/>
+        <circle cx="143" cy="73" r="4" fill="#C68B59" stroke="#6E4423" stroke-width="1.5"/>
+        <circle cx="161" cy="73" r="4" fill="#C68B59" stroke="#6E4423" stroke-width="1.5"/>
+        <path d="M141 68L152 63L163 68L152 72L141 68Z" fill="#2D2926"/>
+        <path d="M161 68V75" stroke="#E5B84B" stroke-width="1.5"/>
+        <path d="M102 132C114 138 126 138 138 132" stroke="#9C6B38" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>`,
+    luxe: `
+      <svg viewBox="0 0 240 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="100" r="82" fill="#FDF7FA" opacity="0.9"/>
+        <path d="M62 82L120 178L178 82C146 96 94 96 62 82Z" fill="#4A2535" stroke="#2D1420" stroke-width="2"/>
+        <path d="M76 78L120 160L164 78" fill="#FAF0E4" stroke="#C8A26B" stroke-width="1.8"/>
+        <path d="M120 42L126 56L140 56L129 65L133 78L120 70L107 78L111 65L100 56L114 56L120 42Z" fill="#FFF" stroke="#C8A26B" stroke-width="1.8"/>
+        <circle cx="92" cy="70" r="14" fill="#B84A68" stroke="#6B1D33" stroke-width="1.8"/>
+        <circle cx="148" cy="70" r="14" fill="#B84A68" stroke="#6B1D33" stroke-width="1.8"/>
+        <circle cx="104" cy="86" r="13" fill="#D97B93" stroke="#6B1D33" stroke-width="1.8"/>
+        <circle cx="136" cy="86" r="13" fill="#D97B93" stroke="#6B1D33" stroke-width="1.8"/>
+        <circle cx="120" cy="88" r="13" fill="#9E3350" stroke="#6B1D33" stroke-width="1.8"/>
+        <path d="M100 132C113 139 127 139 140 132" stroke="#C8A26B" stroke-width="4" stroke-linecap="round"/>
+        <path d="M112 136L102 154M128 136L138 154" stroke="#C8A26B" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+    royal: `
+      <svg viewBox="0 0 240 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="120" cy="100" r="84" fill="#FFF9FA" opacity="0.9"/>
+        <path d="M106 32L112 42L120 30L128 42L134 32L132 46H108L106 32Z" fill="#E5B84B" stroke="#9C6B38" stroke-width="1.5"/>
+        <rect x="82" y="108" width="76" height="64" rx="8" fill="#FAF0E4" stroke="#C8A26B" stroke-width="2.2"/>
+        <rect x="78" y="102" width="84" height="12" rx="4" fill="#C28599" stroke="#7D3549" stroke-width="1.8"/>
+        <path d="M120 102V172" stroke="#C8A26B" stroke-width="4"/>
+        <circle cx="88" cy="86" r="14" fill="#F4C7D4" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="152" cy="86" r="14" fill="#F4C7D4" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="104" cy="70" r="15" fill="#C25975" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="136" cy="70" r="15" fill="#C25975" stroke="#7D3549" stroke-width="1.8"/>
+        <circle cx="120" cy="84" r="16" fill="#9E3350" stroke="#5C192C" stroke-width="2"/>
+        <circle cx="120" cy="58" r="12" fill="#FFF" stroke="#C8A26B" stroke-width="1.8"/>
+      </svg>`
+  };
+  return arts[id] || arts.sweet;
+}
+
+
+    let currentOrderFilter = 'ALL';
+    let lastKnownOrderCount = getOrders().length;
+
+    function showAdminAlert(msg) {
+      const el = document.getElementById('adminAlertToast');
+      document.getElementById('adminAlertMsg').textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 4500);
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (pin === '2026' || pin === '1234') {
+        try { sessionStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, 'true'); } catch (err) {}
+        unlockAdminDashboard();
+      } else {
+        alert('PIN salah! Gunakan PIN default: 2026');
+      }
+    }
+
+    function unlockAdminDashboard() {
+      document.getElementById('loginOverlay').classList.add('hidden');
+      document.getElementById('adminApp').classList.remove('hidden');
+      refreshAllAdminViews();
+    }
+
+    function adminLogout() {
+      try { sessionStorage.removeItem(STORAGE_KEYS.ADMIN_AUTH); } catch (err) {}
+      document.getElementById('adminApp').classList.add('hidden');
+      document.getElementById('loginOverlay').classList.remove('hidden');
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('bg-white', 'text-rose-deep');
+          btn.classList.remove('text-cream/85', 'hover:bg-white/10');
+        } else {
+          btn.classList.remove('bg-white', 'text-rose-deep');
+          btn.classList.add('text-cream/85', 'hover:bg-white/10');
+        }
+      });
+
+      ['orders', 'finance', 'catalog', 'sync'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+      });
+
+      const titles = {
+        orders: 'Manajemen Pesanan Masuk',
+        finance: 'Laporan Keuangan & HPP Produk',
+        catalog: 'Kelola Katalog & Ketersediaan',
+        sync: 'Integrasi & Sinkronisasi Sistem'
+      };
+      document.getElementById('pageTitle').textContent = titles[tabName] || 'Dashboard Admin';
+
+      if (tabName === 'finance') renderFinanceTab();
+      if (tabName === 'catalog') renderAdminCatalog();
+      if (tabName === 'sync') {
+        document.getElementById('firebaseUrlInput').value = getFirebaseUrl();
+      }
+    }
+
+    function setOrderFilter(status) {
+      currentOrderFilter = status;
+      document.querySelectorAll('.ord-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === status) {
+          btn.classList.add('bg-rose-deep', 'text-white');
+          btn.classList.remove('bg-white', 'text-stone-600', 'border', 'border-stone-200');
+        } else {
+          btn.classList.remove('bg-rose-deep', 'text-white');
+          btn.classList.add('bg-white', 'text-stone-600', 'border', 'border-stone-200');
+        }
+      });
+      renderAdminOrders();
+    }
+
+    function updateKPIs(orders) {
+      const activeOrders = orders.filter(o => o.orderStatus !== 'Dibatalkan');
+      const pendingCount = activeOrders.filter(o =>
+        o.orderStatus === 'Menunggu Konfirmasi' || o.orderStatus === 'Sedang Dirangkai'
+      ).length;
+
+      const revenue = activeOrders.reduce((sum, o) => sum + (o.total || 0), 0);
+
+      const catalog = getCatalog();
+      let totalHpp = 0;
+      activeOrders.forEach(o => {
+        o.items.forEach(it => {
+          const prod = catalog.find(p => p.id === it.productId);
+          const unitHpp = prod ? prod.hpp : Math.round(it.unitPrice * 0.7);
+          totalHpp += unitHpp * it.qty;
+        });
+      });
+      const pph = Math.round(revenue * 0.005);
+      const netProfit = Math.max(0, revenue - totalHpp - pph);
+
+      document.getElementById('kpiTotalOrders').textContent = orders.length;
+      document.getElementById('kpiPendingOrders').textContent = pendingCount;
+      document.getElementById('sidebarPendingBadge').textContent = pendingCount;
+      document.getElementById('kpiRevenue').textContent = formatRupiah(revenue);
+      document.getElementById('kpiProfit').textContent = formatRupiah(netProfit);
+    }
+
+    function renderAdminOrders() {
+      const orders = getOrders();
+      updateKPIs(orders);
+
+      const search = (document.getElementById('adminOrderSearch').value || '').trim().toLowerCase();
+      let filtered = orders;
+
+      if (currentOrderFilter !== 'ALL') {
+        filtered = filtered.filter(o => o.orderStatus === currentOrderFilter);
+      }
+      if (search) {
+        filtered = filtered.filter(o =>
+          o.id.toLowerCase().includes(search) ||
+          o.customerName.toLowerCase().includes(search) ||
+          o.customerPhone.toLowerCase().includes(search)
+        );
+      }
+
+      const container = document.getElementById('adminOrdersContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white p-10 rounded-3xl border border-dashed border-stone-300 text-center">
+            <p class="font-editorial text-2xl text-rose-deep font-bold">Belum Ada Pesanan di Filter Ini</p>
+            <p class="text-xs text-stone-500 mt-1">Pesanan baru dari halaman pelanggan (index.html) akan otomatis muncul di sini.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(order => {
+        const cleanPhone = order.customerPhone.replace(/^0/, '62').replace(/[^0-9]/g, '');
+        const waReply = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Halo Kak ${order.customerName}, pesanan BLUMORA Bouquet (${order.id}) saat ini berstatus: *${order.orderStatus}*. Terima kasih!`)}`;
+
+        return `
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200/90 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-stone-100">
+              <div>
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono font-bold text-rose-deep text-base">${order.id}</span>
+                  <span class="text-xs text-stone-400">• ${formatDateTime(order.createdAt)}</span>
+                </div>
+                <p class="text-sm font-bold text-stone-800 mt-1">
+                  👤 ${order.customerName}
+                  <span class="font-normal text-stone-500">(${order.customerPhone})</span>
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <a href="${waReply}" target="_blank" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-xl text-xs font-bold transition">
+                  💬 Chat WA
+                </a>
+                <button onclick="printOrderTicket('${order.id}')" class="bg-stone-100 hover:bg-stone-200 text-stone-700 px-3 py-1.5 rounded-xl text-xs font-bold transition">
+                  🖨️ Cetak Kartu & Tiket
+                </button>
+                <button onclick="deleteOrder('${order.id}')" class="text-stone-400 hover:text-red-600 px-2 py-1 text-xs font-bold" title="Hapus Pesanan">✕</button>
+              </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-4 items-start">
+              <div class="lg:col-span-7 space-y-2.5">
+                ${order.items.map(it => `
+                  <div class="bg-cream/80 p-3.5 rounded-2xl border border-rose-primary/15 text-xs space-y-1">
+                    <div class="flex justify-between font-bold text-rose-deep text-sm">
+                      <span>${it.name} × ${it.qty}</span>
+                      <span>${formatRupiah(it.unitPrice * it.qty)}</span>
+                    </div>
+                    <p class="text-stone-700">🌸 <strong>Bunga:</strong> ${it.flower} | 🎀 <strong>Wrap:</strong> ${it.wrapColor}</p>
+                    <p class="text-stone-700">✨ <strong>Add-on:</strong> ${it.addon}</p>
+                    <div class="bg-white p-2 rounded-xl border border-rose-primary/10 text-stone-600 italic mt-1">
+                      💌 Kartu Ucapan: "${it.cardMessage}"
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="lg:col-span-5 bg-stone-50 p-4 rounded-2xl border border-stone-200/70 space-y-3 text-xs">
+                <div class="space-y-1">
+                  <p class="text-stone-500">📅 Jadwal: <strong class="text-stone-800">${order.scheduleDate} • ${order.scheduleTime} WIB</strong></p>
+                  <p class="text-stone-500">🚚 Metode: <strong class="text-stone-800">${order.deliveryMethod}</strong></p>
+                  <p class="text-stone-500">📍 Alamat: <span class="text-stone-700">${order.address}</span></p>
+                  <p class="text-stone-500 pt-1">💳 Total: <strong class="text-rose-deep text-sm">${formatRupiah(order.total)}</strong> (${order.paymentMethod} - ${order.paymentType})</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-2.5 pt-2 border-t border-stone-200">
+                  <div>
+                    <label class="block text-[11px] font-bold text-stone-600 mb-1">Status Produksi</label>
+                    <select onchange="updateOrderField('${order.id}', 'orderStatus', this.value)" class="w-full rounded-xl border border-stone-300 bg-white px-2.5 py-2 text-xs font-bold text-rose-deep">
+                      ${['Menunggu Konfirmasi', 'Sedang Dirangkai', 'Siap Diambil / Dikirim', 'Selesai', 'Dibatalkan'].map(st =>
+                        `<option value="${st}" ${order.orderStatus === st ? 'selected' : ''}>${st}</option>`
+                      ).join('')}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="block text-[11px] font-bold text-stone-600 mb-1">Status Pembayaran</label>
+                    <select onchange="updateOrderField('${order.id}', 'paymentStatus', this.value)" class="w-full rounded-xl border border-stone-300 bg-white px-2.5 py-2 text-xs font-bold text-sage-primary">
+                      ${['Menunggu Verifikasi Bayar', 'DP 50% Lunas', 'Lunas 100%', 'Belum Bayar'].map(pst =>
+                        `<option value="${pst}" ${order.paymentStatus === pst ? 'selected' : ''}>${pst}</option>`
+                      ).join('')}
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateOrderField(orderId, field, value) {
+      const orders = getOrders();
+      const idx = orders.findIndex(o => o.id === orderId);
+      if (idx !== -1) {
+        orders[idx][field] = value;
+        saveOrders(orders, 'ORDERS_UPDATED', orders[idx]);
+        renderAdminOrders();
+        showAdminAlert(`Status ${orderId} diperbarui & disinkronkan ke web pelanggan!`);
+      }
+    }
+
+    function deleteOrder(orderId) {
+      if (!confirm(`Hapus pesanan ${orderId} dari daftar?`)) return;
+      const orders = getOrders().filter(o => o.id !== orderId);
+      saveOrders(orders);
+      renderAdminOrders();
+    }
+
+    function renderFinanceTab() {
+      const catalog = getCatalog();
+      const activeOrders = getOrders().filter(o => o.orderStatus !== 'Dibatalkan');
+      const tbody = document.getElementById('financeTableBody');
+
+      let sumQty = 0, sumRev = 0, sumHpp = 0, sumProfit = 0;
+
+      tbody.innerHTML = catalog.map(prod => {
+        let qty = 0;
+        let rev = 0;
+        activeOrders.forEach(o => {
+          o.items.forEach(it => {
+            if (it.productId === prod.id) {
+              qty += it.qty;
+              rev += it.unitPrice * it.qty;
+            }
+          });
+        });
+        const hppTotal = qty * prod.hpp;
+        const gross = rev - hppTotal;
+
+        sumQty += qty;
+        sumRev += rev;
+        sumHpp += hppTotal;
+        sumProfit += gross;
+
+        return `
+          <tr>
+            <td class="p-3 font-bold text-rose-deep">${prod.name} (${prod.subtitle})</td>
+            <td class="p-3">${formatRupiah(prod.price)}</td>
+            <td class="p-3 text-stone-500">${formatRupiah(prod.hpp)}</td>
+            <td class="p-3 font-bold">${qty} buket</td>
+            <td class="p-3 font-semibold">${formatRupiah(rev)}</td>
+            <td class="p-3 text-stone-500">${formatRupiah(hppTotal)}</td>
+            <td class="p-3 font-bold text-sage-primary">${formatRupiah(gross)}</td>
+          </tr>
+        `;
+      }).join('') + `
+        <tr class="bg-cream/80 font-bold text-rose-deep border-t-2 border-rose-primary/30">
+          <td class="p-3" colspan="3">TOTAL KESELURUHAN</td>
+          <td class="p-3">${sumQty} buket</td>
+          <td class="p-3">${formatRupiah(sumRev)}</td>
+          <td class="p-3">${formatRupiah(sumHpp)}</td>
+          <td class="p-3 text-sage-primary">${formatRupiah(sumProfit)}</td>
+        </tr>
+      `;
+    }
+
+    function renderAdminCatalog() {
+      const catalog = getCatalog();
+      const container = document.getElementById('adminCatalogList');
+      container.innerHTML = catalog.map((item, idx) => `
+        <div class="p-4 rounded-2xl border border-stone-200 flex items-center justify-between gap-4 bg-cream/40">
+          <div>
+            <span class="text-[11px] font-bold uppercase text-rose-dark">${item.segment}</span>
+            <h4 class="font-editorial text-xl font-bold text-rose-deep">${item.name} — ${formatRupiah(item.price)}</h4>
+            <p class="text-xs text-stone-500">HPP: ${formatRupiah(item.hpp)} • Target: ${item.targetMonthly} buket/bln</p>
+          </div>
+          <button onclick="toggleProductAvailability(${idx})" class="px-4 py-2 rounded-xl text-xs font-bold transition ${item.available ? 'bg-sage-primary text-white' : 'bg-red-100 text-red-700'}">
+            ${item.available ? '✓ Aktif di Katalog' : '✕ Nonaktif (Habis)'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function toggleProductAvailability(idx) {
+      const catalog = getCatalog();
+      catalog[idx].available = !catalog[idx].available;
+      saveCatalog(catalog);
+      renderAdminCatalog();
+      showAdminAlert(`Status katalog ${catalog[idx].name} diperbarui di web pelanggan!`);
+    }
+
+    function openImportCodeModal() {
+      document.getElementById('importCodeTextarea').value = '';
+      document.getElementById('importCodeModal').classList.remove('hidden');
+    }
+
+    function processImportSyncCode() {
+      const raw = document.getElementById('importCodeTextarea').value.trim();
+      const decoded = decodeOrderSyncCode(raw);
+      if (!decoded) {
+        alert('Kode sinkronisasi tidak valid. Pastikan menyalin bagian BLUMORA-SYNC:... dari pesan WhatsApp pelanggan.');
+        return;
+      }
+      const orders = getOrders();
+      if (orders.some(o => o.id === decoded.id)) {
+        alert(`Pesanan ${decoded.id} sudah ada di daftar!`);
+        return;
+      }
+      orders.unshift(decoded);
+      saveOrders(orders);
+      document.getElementById('importCodeModal').classList.add('hidden');
+      renderAdminOrders();
+      showAdminAlert(`Pesanan ${decoded.id} (${decoded.customerName}) berhasil diimpor!`);
+    }
+
+    function exportOrdersCSV() {
+      const orders = getOrders();
+      const headers = ['Kode_Pesanan', 'Waktu_Order', 'Pelanggan', 'No_WA', 'Jadwal', 'Metode_Kirim', 'Detail_Produk', 'Total_Rp', 'Skema_Bayar', 'Status_Bayar', 'Status_Produksi'];
+      const rows = orders.map(o => [
+        o.id,
+        o.createdAt,
+        `"${o.customerName}"`,
+        `"${o.customerPhone}"`,
+        `"${o.scheduleDate} ${o.scheduleTime}"`,
+        `"${o.deliveryMethod}"`,
+        `"${o.items.map(i => `${i.name} (x${i.qty})`).join('; ')}"`,
+        o.total,
+        `"${o.paymentType}"`,
+        `"${o.paymentStatus}"`,
+        `"${o.orderStatus}"`
+      ]);
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csvContent));
+      link.setAttribute('download', `Laporan_Pesanan_BLUMORA_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function printOrderTicket(orderId) {
+      const order = getOrders().find(o => o.id === orderId);
+      if (!order) return;
+      const area = document.getElementById('printTicketArea');
+      area.innerHTML = `
+        <div class="border-2 border-black p-6 space-y-4">
+          <div class="text-center border-b pb-3">
+            <h2 class="text-xl font-bold">BLUMORA BOUQUET</h2>
+            <p class="text-xs">Flowers for Every Moment • Kota Metro</p>
+          </div>
+          <div class="text-xs space-y-1">
+            <p><strong>Kode:</strong> ${order.id}</p>
+            <p><strong>Pemesan:</strong> ${order.customerName} (${order.customerPhone})</p>
+            <p><strong>Jadwal:</strong> ${order.scheduleDate} pukul ${order.scheduleTime} WIB</p>
+            <p><strong>Pengiriman:</strong> ${order.deliveryMethod} — ${order.address}</p>
+          </div>
+          <div class="border-t pt-3 space-y-2 text-xs">
+            ${order.items.map(it => `
+              <div>
+                <p class="font-bold">${it.name} (x${it.qty})</p>
+                <p>Bunga: ${it.flower} | Wrap: ${it.wrapColor}</p>
+                <p>Add-on: ${it.addon}</p>
+                <div class="mt-2 p-3 border border-dashed border-black">
+                  <p class="font-bold text-[10px] uppercase">Kartu Ucapan:</p>
+                  <p class="italic mt-1">"${it.cardMessage}"</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      window.print();
+    }
+
+    function saveFirebaseConfig() {
+      const url = document.getElementById('firebaseUrlInput').value.trim();
+      try { localStorage.setItem(STORAGE_KEYS.FIREBASE_URL, url); } catch (e) {}
+      pushToFirebaseIfConfigured(getOrders());
+      showAdminAlert('Konfigurasi Cloud Firebase disimpan!');
+    }
+
+    function clearFirebaseConfig() {
+      try { localStorage.removeItem(STORAGE_KEYS.FIREBASE_URL); } catch (e) {}
+      document.getElementById('firebaseUrlInput').value = '';
+      showAdminAlert('Koneksi Cloud Firebase diputus.');
+    }
+
+    function resetDemoData() {
+      if (!confirm('Kembalikan data pesanan & katalog ke contoh awal proposal?')) return;
+      saveOrders(JSON.parse(JSON.stringify(INITIAL_DEMO_ORDERS)));
+      saveCatalog(JSON.parse(JSON.stringify(DEFAULT_CATALOG)));
+      refreshAllAdminViews();
+      showAdminAlert('Data demo berhasil di-reset.');
+    }
+
+    function refreshAllAdminViews() {
+      renderAdminOrders();
+      renderFinanceTab();
+      renderAdminCatalog();
+    }
+
+    if (syncChannel) {
+      syncChannel.onmessage = (event) => {
+        if (event.data && event.data.type === 'NEW_ORDER') {
+          refreshAllAdminViews();
+          showAdminAlert(`🔔 Pesanan Baru Masuk dari ${event.data.data.customerName} (${event.data.data.id})!`);
+        } else if (event.data && event.data.type === 'ORDERS_UPDATED') {
+          refreshAllAdminViews();
+        }
+      };
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEYS.ORDERS) {
+        const currentOrders = getOrders();
+        if (currentOrders.length > lastKnownOrderCount) {
+          showAdminAlert(`🔔 Pesanan baru masuk (${currentOrders[0].customerName})!`);
+        }
+        lastKnownOrderCount = currentOrders.length;
+        refreshAllAdminViews();
+      }
+    });
+
+    setInterval(async () => {
+      await pullFromFirebaseIfConfigured();
+      const currentOrders = getOrders();
+      if (currentOrders.length !== lastKnownOrderCount) {
+        if (currentOrders.length > lastKnownOrderCount) {
+          showAdminAlert(`🔔 Pesanan baru masuk (${currentOrders[0].customerName})!`);
+        }
+        lastKnownOrderCount = currentOrders.length;
+        refreshAllAdminViews();
+      }
+    }, 2500);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('loginLogo').innerHTML = getBlumoraLogoSVG(72);
+      document.getElementById('sidebarLogo').innerHTML = getBlumoraLogoSVG(40);
+
+      try {
+        if (sessionStorage.getItem(STORAGE_KEYS.ADMIN_AUTH) === 'true') {
+          unlockAdminDashboard();
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
